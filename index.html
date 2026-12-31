@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101418">
+<title>DMK Altos</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#101418;color:#e8edf2;font:15px system-ui,sans-serif;padding:14px;max-width:520px;margin-inline:auto}
+h1{font-size:20px;margin:0}
+h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8b98a5;margin:18px 0 8px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+label{display:block;margin:10px 0 4px;color:#8b98a5;font-size:13px}
+input{width:100%;padding:11px;border-radius:10px;border:1px solid #2b343d;background:#171d23;color:inherit;font:inherit}
+input[type=checkbox]{width:auto;margin-right:8px}
+button{min-height:52px;border:1px solid #2b343d;border-radius:12px;background:#1b232b;color:inherit;font:inherit;touch-action:none;user-select:none;-webkit-user-select:none}
+button.on{background:#1d6fe0;border-color:#1d6fe0}
+button:disabled{opacity:.4}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vidro{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:8px;align-items:center;margin-bottom:8px}
+#estado{font-size:13px;color:#8b98a5;text-align:right}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>DMK Altos</h1><div id="estado">Desconectado</div></header>
+
+<form id="entrar">
+ <label for="host">Servidor MQTT</label><input id="host" required autocapitalize="none" value="n71fa022.aka.us-east-1.emqxsl.com">
+ <label for="porta">Porta WebSocket seguro</label><input id="porta" value="8084" inputmode="numeric" required>
+ <label for="nome">Nome da placa</label><input id="nome" value="altos" required autocapitalize="none">
+ <label for="usuario">Usuário</label><input id="usuario" value="altos" required autocapitalize="none" autocomplete="username">
+ <label for="senha">Senha</label><input id="senha" type="password" required autocomplete="current-password">
+ <label><input id="lembrar" type="checkbox">Lembrar a senha neste aparelho</label>
+ <button style="width:100%;margin-top:8px">Entrar</button>
+</form>
+
+<main id="painel" hidden>
+ <h2>Vidros · segure para mover</h2>
+ <div id="vidros"></div>
+ <h2>Portas e mala</h2>
+ <div class="g2" id="travas"></div>
+ <h2>Luzes e buzina</h2>
+ <div class="g3" id="luzes"></div>
+ <h2>Limpadores</h2>
+ <div class="g3" id="limpadores"></div>
+ <div class="g2" style="margin-top:18px"><button id="desligar">Desligar tudo</button><button id="sair">Sair</button></div>
+</main>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const txt=new TextEncoder(),dec=new TextDecoder();
+
+// ---- MQTT 3.1.1 minimo sobre WebSocket (so o que o painel usa) ----
+const campo=s=>{const b=txt.encode(s);return[b.length>>8,b.length&255,...b]};
+function pacote(tipo,corpo){
+ let n=corpo.length;const tam=[];
+ do{let d=n%128;n=Math.floor(n/128);tam.push(n?d|128:d)}while(n);
+ return new Uint8Array([tipo,...tam,...corpo]);
+}
+let ws=null,sobra=new Uint8Array(0),ping=0,conf=null,querer=false,volta=0;
+function conectar(){
+ clearTimeout(volta);
+ const url=conf.host.includes('://')?conf.host:`wss://${conf.host}:${conf.porta}/mqtt`;
+ const u=new URL(url);
+ if(u.protocol!=='wss:'&&!['localhost','127.0.0.1'].includes(u.hostname))return falha('Use conexão segura (wss)');
+ status('Conectando…');
+ const s=ws=new WebSocket(url,'mqtt');s.binaryType='arraybuffer';sobra=new Uint8Array(0);
+ s.onopen=()=>s.send(pacote(0x10,[...campo('MQTT'),4,0xC2,0,30,
+  ...campo('app-'+app),...campo(conf.usuario),...campo(conf.senha)]));
+ s.onmessage=e=>{
+  const novo=new Uint8Array(e.data),tudo=new Uint8Array(sobra.length+novo.length);
+  tudo.set(sobra);tudo.set(novo,sobra.length);sobra=tudo;
+  for(;;){
+   let n=0,mult=1,i=1;
+   for(;;i++,mult*=128){if(i>=sobra.length||i>4)return;n+=(sobra[i]&127)*mult;if(!(sobra[i]&128))break}
+   if(sobra.length<i+1+n)return;
+   receber(sobra[0],sobra.subarray(i+1,i+1+n));
+   sobra=sobra.slice(i+1+n);
+  }
+ };
+ s.onclose=()=>{
+  if(s!==ws)return;
+  clearInterval(ping);soltarTudo();placa=null;
+  if(querer){status('Sem conexão, tentando…');volta=setTimeout(conectar,3000)}
+ };
+}
+function receber(tipo,c){
+ if(tipo>>4===2){
+  if(c[1])return falha(c[1]===4||c[1]===5?'Usuário ou senha recusados':'Servidor recusou ('+c[1]+')');
+  ws.send(pacote(0x82,[0,1,...campo(`dmk/${conf.nome}/estado`),0]));
+  clearInterval(ping);ping=setInterval(()=>ws.send(new Uint8Array([0xC0,0])),20000);
+  $('entrar').hidden=true;$('painel').hidden=false;status('Aguardando a placa…');
+  guardar();
+ }else if(tipo>>4===3){
+  const n=c[0]<<8|c[1];
+  let dado;try{dado=JSON.parse(dec.decode(c.subarray(2+n)))}catch{return}
+  if(dado.off){placa=null;soltarTudo();return status('Placa desligada')}
+  if(placa&&placa.sid!==dado.sid)soltarTudo();
+  placa=dado;visto=Date.now();
+  status(dado.local?'Painel local em uso':dado.erro?'Falha na PCF':dado.armado?'Pronto':'Saídas travadas (D5)');
+ }
+}
+function publicar(m){
+ if(!placa||ws?.readyState!==1)return;
+ ws.send(pacote(0x30,[...campo(`dmk/${conf.nome}/cmd`),...txt.encode(`${placa.sid},${app},${++seq},${placa.t},${m}`)]));
+}
+function falha(msg){querer=false;ws?.close();$('painel').hidden=true;$('entrar').hidden=false;status(msg)}
+const status=s=>$('estado').textContent=s;
+
+// ---- comandos ----
+const app=(crypto.getRandomValues(new Uint32Array(1))[0]>>>1)+1;
+let seq=0,placa=null,visto=0,mascara=0,enviada=0;
+const botoes=new Map();
+function mudar(bit,liga){
+ const m=1<<bit;
+ mascara=liga?mascara|m:mascara&~m;
+ botoes.get(bit)?.classList.toggle('on',liga);
+ enviar();
+}
+function enviar(){
+ if(mascara||enviada){publicar(mascara);enviada=mascara}
+}
+function soltarTudo(){
+ mascara=0;botoes.forEach(b=>b.classList.remove('on'));enviar();
+}
+setInterval(()=>{
+ if(placa&&Date.now()-visto>3000){placa=null;soltarTudo();status('Placa sem resposta')}
+ enviar();
+},250);
+
+function botao(onde,rotulo,bit,modo,pergunta){
+ const b=document.createElement('button');b.type='button';b.textContent=rotulo;
+ if(bit!==null)botoes.set(bit,b);
+ if(modo==='segurar'){
+  const solta=()=>{if(mascara&(1<<bit))mudar(bit,false)};
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);mudar(bit,true)};
+  b.onpointerup=b.onpointercancel=b.onlostpointercapture=solta;
+  b.oncontextmenu=e=>e.preventDefault();
+ }else if(modo==='pulso'){
+  b.onclick=()=>{if(pergunta&&!confirm(pergunta))return;mudar(bit,true);setTimeout(()=>mudar(bit,false),1200)};
+ }else b.onclick=()=>mudar(bit,!(mascara&(1<<bit)));
+ $(onde).append(b);return b;
+}
+['Motorista','Passageiro','Traseiro esq.','Traseiro dir.'].forEach((nome,i)=>{
+ const d=document.createElement('div');d.className='vidro';d.id='v'+i;
+ const s=document.createElement('span');s.textContent=nome;d.append(s);$('vidros').append(d);
+ botao(d.id,'▲ Sobe',8+i*2,'segurar');botao(d.id,'▼ Desce',9+i*2,'segurar');
+});
+botao('travas','Travar portas',16,'pulso');
+botao('travas','Destravar portas',17,'pulso','Destravar as portas?');
+botao('travas','Travar mala',18,'pulso');
+botao('travas','Destravar mala',19,'pulso','Destravar a mala?');
+[['Posição',2],['Farol baixo',0],['Farol alto',1],['Seta esq.',4],['Seta dir.',5],['Milha',3]].forEach(([n,b])=>botao('luzes',n,b,'chave'));
+botao('luzes','Buzina',6,'segurar');
+[['Lento',20],['Rápido',21],['Traseiro',24]].forEach(([n,b])=>botao('limpadores',n,b,'chave'));
+$('desligar').onclick=soltarTudo;
+$('sair').onclick=()=>{soltarTudo();localStorage.removeItem('altos');$('senha').value='';falha('Desconectado')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)soltarTudo()});
+
+// ---- acesso ----
+const campos=['host','porta','nome','usuario'];
+function guardar(){
+ const d=Object.fromEntries(campos.map(c=>[c,conf[c]]));
+ if($('lembrar').checked)d.senha=conf.senha;
+ localStorage.setItem('altos',JSON.stringify(d));
+}
+$('entrar').onsubmit=e=>{
+ e.preventDefault();
+ conf=Object.fromEntries([...campos,'senha'].map(c=>[c,$(c).value.trim()]));
+ querer=true;conectar();
+};
+try{
+ const d=JSON.parse(localStorage.getItem('altos'))||{};
+ for(const c of [...campos,'senha'])if(d[c])$(c).value=d[c];
+ $('lembrar').checked=!!d.senha;
+}catch{}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
