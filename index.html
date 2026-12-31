@@ -295,6 +295,11 @@ nav button:disabled{opacity:.58;cursor:not-allowed}
 #displayCfg #consent{display:flex;align-items:center;margin:12px 0;gap:9px}
 #displayCfg #lcdCheck{width:19px;height:19px;accent-color:#007461}
 #lcdResult,#foundLcd{font-weight:650;color:var(--sea)}
+#obdBox{display:flex;flex:none;gap:4px;overflow-x:auto;padding:4px 8px 0;scrollbar-width:none;grid-column:1/-1}#obdBox[hidden]{display:none}
+html body main.obd{grid-template-rows:9% 44px 1fr 9%}
+@media(max-aspect-ratio:1/1){html body main.obd{grid-template-rows:8% 36% 44px 1fr 11%}}
+#obdBox span{flex:1 0 auto;height:34px;border:1px solid #7d98ad55;border-radius:9px;padding:2px 7px;font-size:9px;line-height:13px;text-align:center;white-space:nowrap}
+#obdBox b{display:block;font-size:13px;line-height:15px}#obdBox .falha{border-color:#df8729;color:#c4700f}
 #displayCfg #restartLCD{margin-top:9px}#displayCfg #restartLCD[hidden]{display:none}</style><main><header><div id="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" role="img" aria-label="DMK Autos"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round"><path opacity=".4" d="M59 44A70 70 0 0 1 182 44M181 108A70 70 0 0 1 59 108"/><path class="trace" d="M10 91L17 58L55 52Q78 26 99 26H136Q149 26 177 51L211 57Q231 60 231 88H213M49 96H190"/><circle cx="35" cy="93" r="12"/><circle cx="204" cy="93" r="12"/></g><text x="119" y="87" font-family="Arial,sans-serif" font-weight="900" font-size="54" font-style="italic" text-anchor="middle" fill="currentColor">DMK</text><text x="124" y="122" font-size="20" letter-spacing="6" font-weight="bold" font-family="Arial" fill="currentColor" text-anchor="middle">AUTOS</text></svg></div><div id=carname><strong id=vehicle>Meu carro</strong><small id=reg>DMK ALTOS</small></div><div id=meter><strong id=giro>0</strong> RPM</div><button id=sound aria-label="Som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9H7L13 4V20L7 15H3ZM16 9Q20 12 16 15M19 6Q25 12 19 18"/></svg></button><button id=wifi aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7H7M13 7H22M2 17H12M18 17H22"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></button></header><section><div hidden role="status" id="notice"></div>
 <svg viewBox="-350 -70 700 580" aria-label="Carro visto de cima">
 <defs>
@@ -330,7 +335,7 @@ nav button:disabled{opacity:.58;cursor:not-allowed}
 <g stroke="#070e18" stroke-linecap="round" stroke-width="5">
 <g transform="translate(-9 181)"><path class="blade" d="M0 0L-60 -8"/></g>
 <g transform="translate(59 181)"><path class="blade" d="M0 0L-60 -8"/></g></g>
-</svg><div id="speedBox"><strong id="speedValue">0</strong> km/h</div><div id="tag"></div><div class="bank"></div><div class="bank"></div></section><nav></nav><footer><span id=chipLogo><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9H15V15H9ZM9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22"/></svg></span><strong id=st>Conectando…</strong><button id=battery class=missing aria-label="Bateria e calibração"><svg viewBox="0 0 28 16"><rect x="1" y="2" width="22" height="12" rx="3"/><path d="M26 6v4"/><rect id=charge x="4" y="5" width="16" height="6" rx="1"/></svg><span id=vBat>— V</span></button><button id=mapQuick title="Mapa de pinos"><svg viewBox="0 0 24 24"><path d="M4 3V9H12V15M12 3V9H20V3M4 15H20M4 15V21M12 15V21M20 15V21"/></svg>Pinos</button><button id=off aria-label="Desligar tudo"><svg viewBox="0 0 24 24"><path d="M12 2V12M7 5A9 9 0 1 0 17 5"/></svg>Geral</button></footer></main>
+</svg><div id="speedBox"><strong id="speedValue">0</strong> km/h</div><div id="tag"></div><div class="bank"></div><div class="bank"></div></section><div id=obdBox hidden aria-live=polite></div><nav></nav><footer><span id=chipLogo><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9H15V15H9ZM9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22"/></svg></span><strong id=st>Conectando…</strong><button id=battery class=missing aria-label="Bateria e calibração"><svg viewBox="0 0 28 16"><rect x="1" y="2" width="22" height="12" rx="3"/><path d="M26 6v4"/><rect id=charge x="4" y="5" width="16" height="6" rx="1"/></svg><span id=vBat>— V</span></button><button id=mapQuick title="Mapa de pinos"><svg viewBox="0 0 24 24"><path d="M4 3V9H12V15M12 3V9H20V3M4 15H20M4 15V21M12 15V21M20 15V21"/></svg>Pinos</button><button id=off aria-label="Desligar tudo"><svg viewBox="0 0 24 24"><path d="M12 2V12M7 5A9 9 0 1 0 17 5"/></svg>Geral</button></footer></main>
 <div id=toast hidden role=status aria-live=polite><span id=symbol></span><div><strong id=feedback></strong><small id=detail></small></div></div>
 <dialog id=ask aria-labelledby=askTitle aria-describedby=askText><div id=askIcon></div><div id=askCar></div><h2 id=askTitle></h2><p id=askText></p><div class=duo><button id=reject autofocus>Cancelar</button><button id=approve>Confirmar</button></div></dialog>
 <dialog id=auth><form id=login><div id=emblem></div><div class=kicker>Central automotiva</div><h2>Acesse seu veículo</h2><p id=hint>Digite o PIN de quatro dígitos</p><input id=pin type=hidden><div id=dots><i></i><i></i><i></i><i></i></div><div id=pad><button id=conn>Entrar</button></div></form></dialog>
@@ -363,7 +368,7 @@ nav button:disabled{opacity:.58;cursor:not-allowed}
 <p>Verde indica o sinal lógico enviado. Não há sensor de posição ou confirmação de carga. Use apenas LEDs com resistor de 1 kΩ.</p>
 <details id=how><summary>Como ligar a bancada</summary><p>Desligue o USB. Nos quatro 74HC595, ligue 16 e 10 a 3,3 V, 8 ao GND, capacitor de 100 nF entre 16 e 8. Ligue 9 ao 14 do CI seguinte. Use 10 kΩ de /OE para 3,3 V e de cada entrada de pulsos ao GND. Una o pino de habilitação ao GND para liberar as saídas. Não conecte a veículos.</p></details>
 <details id=hw><summary>Configuração manual</summary>
-<label>Saídas<select id=driver><option value=0>4 × 74HC595 · padrão</option><option value=1>1 PCF · luzes, buzina e freio</option><option value=2>1 PCF · quatro vidros</option><option value=3>1 PCF · travas e ignição</option><option value=4>1 PCF · limpador traseiro</option><option value=5>4 PCFs · todas as saídas</option><option value=6>Somente entradas PCF</option></select></label>
+<label>Saídas<select id=driver><option value=0>4 × 74HC595 · padrão</option><option value=1>1 PCF · luzes, buzina e freio</option><option value=2>1 PCF · quatro vidros</option><option value=3>1 PCF · travas e ignição</option><option value=4>1 PCF · limpador traseiro</option><option value=5>4 PCFs · todas as saídas</option><option value=6>Somente entradas PCF</option><option value=7>2 PCFs · vidros e travas</option></select></label>
 <div id=i2c><label id=baseLabel>Primeira saída<select id=base></select></label>
 <label>Entradas A · sinais e travas<select id=portA></select></label><label>Entradas B · fins de curso dos vidros<select id=portB></select></label>
 <p>Cada endereço usa uma placa diferente. PCF8574 de 0x20 a 0x27 ou PCF8574A de 0x38 a 0x3F. Verifique A0–A2.</p></div>
@@ -558,7 +563,7 @@ names.forEach((name,i)=>{
  const n=8+i*2+(up?0:1)
  unit.append(b);win.push([b,n])
  let press=null
- b.onpointerdown=e=>{if(hwMode>0&&![2,5].includes(hwMode)){toast('Vidros sem módulo de saída');return}if(!ready){toast('Saídas desabilitadas');return}if(e.button!==0)return;b.setPointerCapture(e.pointerId);press=performance.now();startGlass(i,up);feedback('window',(up?'Subir':'Baixar')+' vidro · '+name,3<<(8+2*i));tick()}
+ b.onpointerdown=e=>{if(hwMode>0&&![2,5,7].includes(hwMode)){toast('Vidros sem módulo de saída');return}if(!ready){toast('Saídas desabilitadas');return}if(e.button!==0)return;b.setPointerCapture(e.pointerId);press=performance.now();startGlass(i,up);feedback('window',(up?'Subir':'Baixar')+' vidro · '+name,3<<(8+2*i));tick()}
  b.onpointerup=()=>{if(press!==null&&performance.now()-press>=280)stopGlass(i);press=null}
  b.onlostpointercapture=b.onpointercancel=()=>{if(press!==null)stopGlass(i);press=null}
  b.onclick=e=>{if(!e.detail&&ready)startGlass(i,up)}
@@ -692,7 +697,17 @@ async function calibrate(v){
 }
 $('batForm').onsubmit=e=>{e.preventDefault();if(!adc){$('batMsg').textContent='Aguardando sinal válido.';return}calibrate(Math.round(+$( 'refV').value*100000/adc))}
 $('clearBat').onclick=()=>calibrate(0)
+function dadosCarro(o){
+ const box=$('obdBox');box.hidden=!o;box.parentElement.classList.toggle('obd',!!o)
+ if(!o)return
+ const itens=[['temp','Motor','°C'],['ar','Ar','°C'],['acel','Acelerador','%'],['carga','Carga','%'],['comb','Combustível','%'],['v','Bateria','V']]
+ let h=o.on?itens.filter(([k])=>o[k]!=null).map(([k,n,u])=>'<span>'+n+'<b>'+String(o[k]).replace('.',',')+' '+u+'</b></span>').join(''):'<span>OBD<b>Sem resposta do carro</b></span>'
+ const f=(o.dtc||[]).filter(c=>/^[PCBU][0-9A-F]{4}$/.test(c))
+ if(f.length)h+='<span class=falha>Falhas<b>'+f.join(' · ')+'</b></span>'
+ if(box.innerHTML!==h)box.innerHTML=h
+}
 function telemetry(d){
+ dadosCarro(d.obd)
  adc=d.adc||0
  const ok=d.esc&&d.volts>0
  $('battery').classList.toggle('missing',!ok)
@@ -709,10 +724,11 @@ function telemetry(d){
  keys.power.lastChild.textContent=mask&bits.power?'Desligar':'Ignição'
  keys.power.disabled=running&&!(mask&bits.power)
 }
+const nPCF=m=>m===5?4:m===7?2:1
 const armName=()=>chip==='32'?'GPIO27':'D5'
 let lcds=[0,0],lcdSeen=false,seenLCD=[],lcdPending=false
 const fmtLcd=v=>v&64?'20×4':'16×2'
-const lcdBusy=a=>a&&(portA===a||portB===a||(hwMode>0&&hwMode<6&&a>=baseAddr&&a<baseAddr+(hwMode===5?4:1)))
+const lcdBusy=a=>a&&(portA===a||portB===a||(hwMode>0&&hwMode<6&&a>=baseAddr&&a<baseAddr+nPCF(hwMode)))
 function selection(){return [0,1].map(i=>+$('la'+i).value?(+$('la'+i).value|+$('ls'+i).value):0)}
 function reserved(a){return [...lcds,...selection()].some(v=>(v&63)===a)}
 for(let i=0;i<2;i++){
@@ -830,7 +846,7 @@ function showPlans(){
   addPlan(6,32,0,a,prefix+'Entrada B · sensores dos vidros')
  }
  const actual=[portA,portB].filter(Boolean)
- if(hwMode>0&&hwMode!==6)for(let i=0;i<(hwMode===5?4:1);i++)actual.push(baseAddr+i)
+ if(hwMode>0&&hwMode!==6)for(let i=0;i<nPCF(hwMode);i++)actual.push(baseAddr+i)
  if(actual.length&&actual.every(a=>addresses.includes(a))){
   addPlan(hwMode,baseAddr,portA,portB,'Manter funções atuais')
   $('role').selectedIndex=plans.length-1
@@ -874,7 +890,7 @@ $('scanBtn').onclick=async()=>{
  report.textContent=found.length===1?'1 endereço respondeu':found.length+' endereços responderam'
  for(const [a,v] of found){
  const card=document.createElement('div')
- const label=reserved(a)?'Reservado para LCD':hwMode>0&&hwMode<6&&a>=baseAddr&&a<baseAddr+(hwMode===5?4:1)?'Saída · grupo '+(hwMode===5?a-baseAddr+1:hwMode):a===portA?'Entrada A':a===portB?'Entrada B':'Sem função atribuída'
+ const label=reserved(a)?'Reservado para LCD':hwMode>0&&hwMode<6&&a>=baseAddr&&a<baseAddr+nPCF(hwMode)?'Saída · grupo '+(hwMode===5?a-baseAddr+1:hwMode===7?a-baseAddr+2:hwMode):a===portA?'Entrada A':a===portB?'Entrada B':'Sem função atribuída'
  card.innerHTML='<strong>'+hex(a)+'</strong>'+(a<40?'PCF8574':'PCF8574A')+' provável<small>'+label+' · A2 A1 A0 = '+(a&7).toString(2).padStart(3,'0').split('').join(' ')+'</small><div class=pinLevels>'+Array.from({length:8},(_,i)=>'<span>P'+i+'<b>'+((v>>i)&1)+'</b></span>').join('')+'</div><small>0 baixo · 1 alto · leitura deste instante</small>'
  $('scanCards').append(card)
  }
@@ -971,7 +987,7 @@ function mapBoard(){
  const fn=['Farol baixo','Farol alto','Posição','Milha','Seta esquerda','Seta direita','Buzina','Freio',...names.flatMap(n=>['Vidro '+n+' ↑','Vidro '+n+' ↓']),'Travar portas','Destravar portas','Travar mala','Destravar mala','Limpador lento','Limpador rápido','Ignição','Partida','Limpador traseiro']
  if(portA)group('Entrada A · '+hex(portA),['Seta esquerda','Seta direita','Limpador dianteiro','Limpador traseiro','Portas travadas','Portas destravadas','Mala travada','Mala destravada'].map((n,i)=>[n,'P'+i,32+i]))
  if(portB)group('Entrada B · '+hex(portB),names.flatMap(n=>[n+' fechado',n+' aberto']).map((n,i)=>[n,'P'+i,40+i]))
- if(hwMode>0&&hwMode<6)group('Saídas PCF · LED ativo em 0',fn.map((n,i)=>[n,hex(baseAddr+(hwMode===5?i>>3:0))+' · P'+(i%8),i]).filter(row=>hwMode===5||(row[2]>>3)===hwMode-1))
+ if(hwMode>0&&hwMode<6)group('Saídas PCF · LED ativo em 0',fn.map((n,i)=>[n,hex(baseAddr+(hwMode===5?i>>3:hwMode===7?(i>>3)-1:0))+' · P'+(i%8),i]).filter(row=>hwMode===5||(hwMode===7?[1,2].includes(row[2]>>3):(row[2]>>3)===hwMode-1)))
  else if(!altBus&&hwMode<=0&&!lcds.some(Boolean))group('74HC595 · saídas para LEDs',fn.map((v,i)=>[v,'CI'+(1+(i>>3))+' · Q'+'ABCDEFGH'[i%8]+' · pino '+(i%8||15),i]))
  if(lcds.some(Boolean))group('Visores LCD',lcds.map((v,i)=>['LCD '+(i+1)+' · '+fmtLcd(v),hex(v&63),-1]).filter((_,i)=>lcds[i]))
  $('findPin').oninput=()=>{for(const [a] of lines)a.style.display=a.textContent.toLowerCase().includes($('findPin').value.toLowerCase())?'flex':'none'}
@@ -1010,7 +1026,7 @@ function tick(){audio();tone(780,.085,.09)}
 const moving=[0,0,0,0],since=[0,0,0,0]
 function stopGlass(i){moving[i]=0;mask&=~(3<<(8+2*i))}
 function startGlass(i,up){
- if(!ready||hwMode>0&&![2,5].includes(hwMode))return
+ if(!ready||hwMode>0&&![2,5,7].includes(hwMode))return
  stopGlass(i);moving[i]=up?1:-1;since[i]=performance.now()
  mask|=1<<(8+2*i+(up?0:1))
 }
@@ -1086,6 +1102,7 @@ function act(id,group=false){
  if(!live||pending)return
  if(portA&&(id==='lock'||id==='trunk')&&(lastA<0||[0,3].includes((lastA>>(id==='lock'?4:6))&3))){toast('Retorno indefinido','Confira os dois contatos da trava.',true);return}
  if(hwMode>=1&&hwMode<=4&&!(bits[id]&(255<<((hwMode-1)*8)))&&!(hwMode===3&&id==='brake')){toast('Saída fora deste grupo','Escolha outro grupo em Pinos.',true);return}
+ if(hwMode===7&&!(bits[id]&0x00ffff00)){toast('Saída não ligada','Neste modo só há vidros e travas.',true);return}
  if(!ready){toast('Saídas desabilitadas',chip==='32'?'Habilite GPIO27 com GND':'Habilite D5 com GND',true);return}
  if(id==='start'&&inhibit)return
  if(id==='start'&&(!(mask&128)||!(mask&bits.power))){toast('Partida bloqueada','Ative o freio e a ignição primeiro.',true);return}
@@ -1124,6 +1141,7 @@ function render(q){
  panel.classList.toggle('flash',!!(q&48));panel.classList.toggle('fast',!!(q&2097152))
  for(const [b,n] of win)b.classList.toggle('on',!!(q&(1<<n)))
  keys.lock.lastChild.textContent=locked?'Destravar':'Travar'
+ keys.trunk.hidden=hwMode===7&&profile[3]==='2'
  keys.trunk.lastChild.textContent=boot?'Destravar mala':'Travar mala'
  keys.wipe.lastChild.textContent=q&2097152?'Rápido':q&1048576?'Lento':'Dianteiro'
  $('tag').textContent=physical?'Saídas ativas':'Somente leitura'
@@ -1135,6 +1153,51 @@ keys.lock.oncontextmenu=e=>e.preventDefault()
 keys.lock.onclick=()=>{if(!skipLock)act('lock');skipLock=false}
 $('off').onclick=()=>{reset();tick();feedback('off','Desligar todas as saídas',33554431);poll()}
 $('sound').onclick=()=>{muted=!muted;$('sound').classList.toggle('muted',muted);tick();toast(muted?'Som desligado':'Som ligado')}
+ // ---- sons das travas e dos vidros (respeitam o botao de som) ----
+ function ruido(segundos,gerar){
+  if(!ctx||muted)return;
+  const taxa=ctx.sampleRate,buf=ctx.createBuffer(1,Math.ceil(taxa*segundos),taxa),a=buf.getChannelData(0);
+  for(let i=0;i<a.length;i++)a[i]=gerar(i/taxa,Math.random()*2-1);
+  const s=ctx.createBufferSource();s.buffer=buf;s.connect(ctx.destination);s.start();
+ }
+ // batida seca do atuador: travar e uma pancada grave, destravar sao duas mais agudas
+ const batida=(t,quando,hz)=>{const x=t-quando;return x<0?0:Math.exp(-x*55)*(.6*Math.sin(2*Math.PI*hz*x)+.3*Math.sin(2*Math.PI*hz*3.7*x))};
+ function somTrava(travar){
+  ruido(.3,(t,n)=>travar
+   ?.8*batida(t,0,115)+.45*batida(t,.055,190)+.25*n*Math.exp(-t*70)
+   :.55*batida(t,0,240)+.65*batida(t,.11,330)+.18*n*(Math.exp(-t*90)+(t>.11?Math.exp(-(t-.11)*90):0)));
+ }
+ const trocar=execute;
+ execute=(id,grupo)=>{
+  const antes=mask;
+  trocar(id,grupo);
+  if((id==='lock'||id==='trunk')&&mask!==antes){audio();somTrava(id==='lock'?locked:boot)}
+ };
+ // motor do vidro: toca enquanto algum vidro anda e bate no fim do curso
+ let motorVidro=null,andava=false;
+ function criarMotor(){
+  const saida=ctx.createGain(),filtro=ctx.createBiquadFilter(),grave=ctx.createOscillator(),
+   chiado=ctx.createBufferSource(),volumeChiado=ctx.createGain(),
+   buf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),a=buf.getChannelData(0);
+  for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+  chiado.buffer=buf;chiado.loop=true;volumeChiado.gain.value=.25;
+  grave.type='sawtooth';filtro.type='lowpass';filtro.frequency.value=750;saida.gain.value=0;
+  grave.connect(filtro);chiado.connect(volumeChiado);volumeChiado.connect(filtro);
+  filtro.connect(saida);saida.connect(ctx.destination);grave.start();chiado.start();
+  motorVidro={saida,grave};
+ }
+ setInterval(()=>{
+  const sentido=moving.find(v=>v)||0,anda=!!sentido&&!document.hidden;
+  if(!ctx)return;
+  if(anda&&!motorVidro)criarMotor();
+  if(!motorVidro)return;
+  motorVidro.saida.gain.setTargetAtTime(anda&&!muted?.13:0,ctx.currentTime,.03);
+  if(anda)motorVidro.grave.frequency.setTargetAtTime(sentido>0?82:104,ctx.currentTime,.05); // subindo forca mais
+  if(andava&&!anda)ruido(.12,(t,n)=>.5*batida(t,0,sentidoAnterior>0?140:100)+.1*n*Math.exp(-t*80));
+  andava=anda;if(anda)sentidoAnterior=sentido;
+ },40);
+ let sentidoAnterior=0;
+ window.somDoVidro=()=>motorVidro&&motorVidro.saida.gain.value;
 const fields=['model','plate','kind','count','engineVol','hornVol','look']
 function apply(){
  $('vehicle').textContent=profile[0];$('reg').textContent=(profile[1]||'DMK ALTOS')+' · '+profile[3]+'P'
@@ -1331,51 +1394,6 @@ window.onpageshow=e=>{if(e.persisted)location.reload()}
   if(document.hidden)saiu=Date.now();
   else if(saiu&&ler().cred&&Date.now()-saiu>60000)location.reload();
  });
- // ---- sons das travas e dos vidros (respeitam o botao de som) ----
- function ruido(segundos,gerar){
-  if(!ctx||muted)return;
-  const taxa=ctx.sampleRate,buf=ctx.createBuffer(1,Math.ceil(taxa*segundos),taxa),a=buf.getChannelData(0);
-  for(let i=0;i<a.length;i++)a[i]=gerar(i/taxa,Math.random()*2-1);
-  const s=ctx.createBufferSource();s.buffer=buf;s.connect(ctx.destination);s.start();
- }
- // batida seca do atuador: travar e uma pancada grave, destravar sao duas mais agudas
- const batida=(t,quando,hz)=>{const x=t-quando;return x<0?0:Math.exp(-x*55)*(.6*Math.sin(2*Math.PI*hz*x)+.3*Math.sin(2*Math.PI*hz*3.7*x))};
- function somTrava(travar){
-  ruido(.3,(t,n)=>travar
-   ?.8*batida(t,0,115)+.45*batida(t,.055,190)+.25*n*Math.exp(-t*70)
-   :.55*batida(t,0,240)+.65*batida(t,.11,330)+.18*n*(Math.exp(-t*90)+(t>.11?Math.exp(-(t-.11)*90):0)));
- }
- const trocar=execute;
- execute=(id,grupo)=>{
-  const antes=mask;
-  trocar(id,grupo);
-  if((id==='lock'||id==='trunk')&&mask!==antes){audio();somTrava(id==='lock'?locked:boot)}
- };
- // motor do vidro: toca enquanto algum vidro anda e bate no fim do curso
- let motorVidro=null,andava=false;
- function criarMotor(){
-  const saida=ctx.createGain(),filtro=ctx.createBiquadFilter(),grave=ctx.createOscillator(),
-   chiado=ctx.createBufferSource(),volumeChiado=ctx.createGain(),
-   buf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),a=buf.getChannelData(0);
-  for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
-  chiado.buffer=buf;chiado.loop=true;volumeChiado.gain.value=.25;
-  grave.type='sawtooth';filtro.type='lowpass';filtro.frequency.value=750;saida.gain.value=0;
-  grave.connect(filtro);chiado.connect(volumeChiado);volumeChiado.connect(filtro);
-  filtro.connect(saida);saida.connect(ctx.destination);grave.start();chiado.start();
-  motorVidro={saida,grave};
- }
- setInterval(()=>{
-  const sentido=moving.find(v=>v)||0,anda=!!sentido&&!document.hidden;
-  if(!ctx)return;
-  if(anda&&!motorVidro)criarMotor();
-  if(!motorVidro)return;
-  motorVidro.saida.gain.setTargetAtTime(anda&&!muted?.13:0,ctx.currentTime,.03);
-  if(anda)motorVidro.grave.frequency.setTargetAtTime(sentido>0?82:104,ctx.currentTime,.05); // subindo forca mais
-  if(andava&&!anda)ruido(.12,(t,n)=>.5*batida(t,0,sentidoAnterior>0?140:100)+.1*n*Math.exp(-t*80));
-  andava=anda;if(anda)sentidoAnterior=sentido;
- },40);
- let sentidoAnterior=0;
- window.somDoVidro=()=>motorVidro&&motorVidro.saida.gain.value;
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 })();
 </script>
