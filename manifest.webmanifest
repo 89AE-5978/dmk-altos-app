@@ -1,1 +1,1 @@
-{"name":"DMK Altos","short_name":"DMK Altos","start_url":".","display":"standalone","background_color":"#101418","theme_color":"#101418","icons":[{"src":"icone.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"DMK Altos","short_name":"DMK Altos","id":"./","start_url":".","scope":".","display":"standalone","orientation":"portrait","background_color":"#0b1624","theme_color":"#0b1624","icons":[{"src":"192.png","sizes":"192x192","type":"image/png"},{"src":"512.png","sizes":"512x512","type":"image/png"}]}

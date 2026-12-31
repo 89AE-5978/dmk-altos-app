@@ -1,187 +1,1324 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101418">
-<title>DMK Altos</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icone.svg">
+<!doctype html><html lang=pt-BR class=light><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>DMK Altos</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="192.png"><link rel="apple-touch-icon" href="192.png"><meta name="theme-color" content="#0b1624"><style>
+*{box-sizing:border-box;user-select:none}body{margin:0;background:#080f18;color:#f4f8ff;font:14px system-ui;--a:#54edcb;--gap:clamp(5px,1.3vmin,16px)}
+main{margin:auto;width:min(1160px,96vw);height:100dvh;max-height:960px;display:grid;grid-template:9% 1fr 7% / 52% 1fr;gap:var(--gap);padding:var(--gap) 0}
+header,footer{grid-column:1/-1;display:flex;align-items:center;gap:2vw;font-size:clamp(11px,1.8vmin,17px)}header{border-bottom:1px solid #273444}b{font:italic 950 clamp(20px,4vmin,36px) Arial;color:var(--a);letter-spacing:-1px}em{margin-left:auto;font:600 .85em system-ui;color:#abc0d6;letter-spacing:1px}footer{justify-content:center;color:#bed1e6}footer:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a)}
+section,nav{min-height:0;position:relative}section{background:radial-gradient(ellipse,#284259,#101d2c 68%,#0d1926);border:1px solid #243346;border-radius:22px;overflow:hidden}
+section>svg{position:absolute;width:100%;height:100%}nav{display:grid;grid-template:repeat(5,1fr)/repeat(3,1fr);gap:var(--gap)}
+button{min-height:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:min(1vh,9px);border:1px solid #2b3b50;border-radius:clamp(10px,2vmin,19px);background:linear-gradient(#1c2a3c,#142032);color:#dfeafb;font:550 clamp(11px,1.9vmin,16px) system-ui;cursor:pointer;padding:0;touch-action:none;-webkit-tap-highlight-color:transparent}
+button svg{width:2em;height:2em;max-height:48%;color:#a8bfd9}button:active{transform:scale(.96)}button:hover{border-color:#6a829d}button.on{color:var(--a);border-color:var(--a);background:color-mix(in srgb,var(--a) 13%,#0d1926)}.on svg{color:inherit;filter:drop-shadow(0 0 7px currentColor)}
+#front,#rear,.signal,.beam,#stopLight{opacity:.12}.head #front,.head .beam,.tail #rear,.brake #stopLight,.brake #rear{opacity:1}.brake #rear{stroke-width:14}
+.flash.left .l,.flash.right .r,.flash.alarm .signal{opacity:1;stroke-width:16}
+.wipe .blade{animation:sweep 1.4s ease-in-out infinite alternate}.fast .blade{animation-duration:.42s}@keyframes sweep{to{transform:rotate(91deg)}}
+@media(max-aspect-ratio: 1/1){main{grid-template:7% 44% 1fr 5% / 100%}button{font-size:clamp(11px,3vw,15px)}header{gap:3vw}}
+@media(max-height:480px){button,section button{font-size:10px;gap:2px}main{grid-template-rows:10% 1fr 7%}}
+
+.back .backBlade{animation:rearSweep 1.25s ease-in-out infinite alternate}@keyframes rearSweep{to{transform:rotate(157deg)}}
+.pane{transition:none}
+.bank{position:absolute;top:12%;bottom:12%;width:26%;left:3%;display:grid;grid-template-rows:1fr 1fr;gap:5%}
+.bank:last-child{left:auto;right:3%}
+.unit{background:#101c2bdf;border:1px solid #32455a;border-radius:16px;display:grid;grid-template:23% 34% 0% 43%/1fr 1fr;place-items:center;padding:5% 4%;font-size:clamp(10px,1.75vmin,15px);font-weight:600}
+.unit>*{grid-column:1/-1}.unit output{color:var(--a);font-size:.92em;font-weight:500}
+.unit input{width:90%;margin:0;accent-color:var(--a);cursor:pointer;min-width:0;touch-action:none}
+.unit button{grid-column:auto;width:94%;height:90%;border-radius:10px}.unit button svg{max-height:75%;color:#bfe5fc}
+.unit button:active{background:#216663}
+@media(max-height:600px){.bank{top:5%;bottom:5%}.unit{padding:2%;font-size:10px}}
+@media(max-aspect-ratio:1/1){.unit{font-size:clamp(10px,2.85vw,14px)}.bank{width:27%;left:2%}.bank:last-child{right:2%}}
+
+.unit button{grid-row:4}.unit .glass{height:95%;width:85%}
+.high #front,.high .beam{opacity:1;filter:drop-shadow(0 0 10px #77bfff)}.high .beam{transform:scale(1.1,1.75)}
+.fog{opacity:0}.mile .fog{opacity:1;filter:drop-shadow(0 0 7px gold)}
+#meter{margin-left:auto;text-align:right;white-space:nowrap;font-size:clamp(10px,1.6vmin,16px);color:#adc0d5}#meter strong{color:var(--a);font:700 1.4em monospace}
+#meter i{display:block;height:4px;background:#293644;margin-top:4px}#meter u{display:block;height:100%;background:var(--a);width:0}
+header em{margin:0;font-size:10px}nav button{gap:min(.55vh,6px)}.starting{animation:pulse .35s infinite alternate}@keyframes pulse{to{background:#996620}}
+@media(max-width:640px){header em{display:none}footer{font-size:11px}header{gap:6px}}
+@media(max-width:360px){header{font-size:10px}#meter{font-size:9px}nav button{font-size:10px}}
+
+#notice{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#102936f7;color:#edffff;border:1px solid var(--a);box-shadow:0 6px 25px #0008;border-radius:14px;padding:10px 14px;width:max-content;max-width:92%;text-align:center;font-weight:600;font-size:clamp(12px,1.8vmin,16px);pointer-events:none;z-index:4}
+#notice.warn{border-color:#ffb94f;color:#ffdc98;background:#332415fa}
+#notice:before{content:"✓  ";color:var(--a)}#notice.warn:before{content:"⚠  ";color:#ffb94f}
+header button{width:clamp(28px,5vmin,44px);height:85%;border-radius:10px}header button span{display:none}header button svg{max-height:75%;width:70%}
+@media(max-width:430px){header{font-size:0}header b{font-size:21px}#meter{font-size:11px}}
+.position,.beam{opacity:0}.tail .position{opacity:1;filter:drop-shadow(0 0 8px white)}
+.high .beam{transform:translateY(-12px) scale(1,1.65);fill:#b3e5ff91}
+.high #front{stroke-width:15}.head #front{stroke:#fffbd9}
+#meter u{background:linear-gradient(90deg,#54edcb,#9affcc)}#meter u.red{background:#ff7669}
+
+main{grid-template-rows:10% 1fr 14%}
+header{gap:1.4vw;border:0}#meter{text-align:left;font-size:11px}#meter span{display:block;font-weight:650}#meter strong{font:bold clamp(16px,3vmin,27px) monospace;letter-spacing:1px}#meter i{margin:0;mask:repeating-linear-gradient(90deg,black 0 6px,transparent 6px 8px)}
+#volt,header button{background:#152337;border:1px solid #293f54;border-radius:13px;height:min(90%,55px)}
+#volt{display:grid;place-items:center;padding:0 1vw;font-size:11px}#volt strong{color:var(--a);font:700 clamp(13px,2vmin,20px) monospace}
+header button{width:clamp(34px,6vmin,52px)}header button svg{width:58%}
+footer:before{display:none}footer{position:relative;overflow:hidden;border-radius:16px;background:#183444;gap:0;justify-content:space-between;padding:0 1.4%;isolation:isolate}
+#roads,#map{position:absolute;inset:0;width:100%;height:100%;border:none;z-index:-2}
+#roads{opacity:.45}footer:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0d1927 10%,#0d1927ed 32%,transparent 49%,transparent 62%,#0d1927bf);z-index:-1}
+#place{max-width:44%;font-size:clamp(10px,1.55vmin,14px)}#place strong,#address,#detail{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#place strong{font-size:1.17em;color:var(--a)}#address{font-weight:650;margin:2px 0}
+footer button{flex:none;padding:0 1em;height:min(70%,46px);font-size:clamp(11px,1.6vmin,15px)}
+#pin{position:absolute;left:50%;transform:translateX(-50%);width:32px;color:var(--a);filter:drop-shadow(0 3px 4px #0005)}
+#notice{position:fixed;top:18%;bottom:auto;padding:17px 22px;font-size:clamp(15px,2vmin,19px);max-width:min(92vw,440px);border-radius:20px;text-align:left;box-shadow:0 14px 45px #07193545;overflow:hidden}
+#notice:before{display:block;content:"✓   CENTRAL DMK";font-size:11px;letter-spacing:1.3px;margin-bottom:6px}#notice.warn:before{content:"⚠   ATENÇÃO";color:#ffbd53}
+#notice:after{content:'';position:absolute;bottom:0;left:0;height:3px;width:100%;background:var(--a);animation:drain 1.8s linear forwards;transform-origin:left}#notice.warn:after{background:#ffb331;animation-duration:2.8s}@keyframes drain{to{transform:scaleX(0)}}
+.light body{background:#eef3f8;color:#162e45;--a:#007e70}
+.light section{background:radial-gradient(ellipse,#a6bbcc,#e2ebf3 69%);border-color:#c6d5e2}
+.light button,.light .unit,.light #volt{background:#fff;color:#213954;border-color:#d3dfea;box-shadow:0 2px 5px #2949690c}
+.light button svg,.light #meter,.light header em{color:#47617c}
+.light button.on,.light button:active{background:#d4f7ed;color:#006858;border-color:#44bda8}
+.light button.on svg{color:inherit;filter:none}
+.light button[style*="ff6976"].on{background:#ffe0df;color:#b42132;border-color:#f27a80}
+.light button[style*="ffbb52"].on,.light button[style*="ffda77"].on{background:#fff1cf;color:#904e00;border-color:#e8ae37}
+.light button[style*="71baff"].on{background:#daeeff;color:#1263ac;border-color:#5098dd}
+.light #meter i{background:#c8d4df}.light #meter u:not(.red){background:#009985}
+.light footer{background:#c6d9cb;color:#203c53;border:1px solid #ccdae4}
+.light footer:after{background:linear-gradient(90deg,#fff 4%,#ffffffeb 30%,transparent 48%,transparent 65%,#ffffff99)}
+.light #notice{background:white;color:#123249}.light #notice.warn:before{color:#9b5400}
+.light .unit button{background:#edf3fa}
+.light .unit button.on{background:#b3f4e5}
+.light .beam{filter:drop-shadow(0 0 8px #68adcb)}.light .high .beam{fill:#eeffff}
+dialog{border:0;border-radius:20px;background:#152337;color:#e0ebff;padding:20px;width:min(92vw,480px);font:14px system-ui}
+.light dialog{background:white;color:#17304b}dialog::backdrop{background:#071c32aa}dialog button,dialog a{padding:10px;margin-top:8px;width:100%;display:block;text-align:center}dialog a{color:var(--a)}dialog [hidden]{display:none}
+@media(max-aspect-ratio:1/1){main{grid-template-rows:8% 38% 1fr 11%}header{font-size:0;gap:1.5vw}header em{display:none}#meter,#volt{font-size:10px}#place{max-width:53%}#pin{left:60%}footer:after,.light footer:after{background:linear-gradient(90deg,#eff7ff 50%,transparent 60%)}footer #place{color:#17304b}footer #place strong{color:#00776a}}
+@media(max-height:500px){main{grid-template-rows:13% 1fr 17%}header{font-size:0}#meter,#volt{font-size:9px}#meter strong{font-size:14px}#notice{top:12%}}
+@media(max-width:355px){header b{font-size:17px}#meter,#volt{font-size:9px}header button{width:30px}footer button{padding:0 6px}}
+
+#intro{position:fixed;inset:0;background:radial-gradient(ellipse at center,#163449,#06101d 75%);color:#54edcb;display:grid;place-content:center;justify-items:center;z-index:50;cursor:pointer}
+#intro svg{width:min(67vw,400px,78vh)}#intro div{color:white;letter-spacing:.21em;font-size:clamp(12px,3vw,18px);margin-top:16px}
+.trace{stroke-dasharray:600;animation:draw 1s ease-out}@keyframes draw{from{stroke-dashoffset:600}}
+#brand{color:var(--a);width:min(15vw,13vh,108px);flex:none}#brand svg{display:block}
+header{gap:clamp(4px,1.1vw,15px)}#identity{font-size:14px;max-width:28%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#garage label{display:block;flex:1;min-width:0;font-weight:600;margin-top:12px}
+#garage input,#garage select{display:block;width:100%;padding:11px;background:transparent;color:inherit;border:1px solid #8097af;border-radius:10px;font:16px system-ui;margin-top:5px;user-select:text}
+#garage option{color:#152337}#garage p{font-size:13px;opacity:.82}#garage h2{margin:0}.pair{display:flex;gap:12px}#plate{text-transform:uppercase}
+#locate{flex-direction:row;gap:4px;padding:0 7px}#locate svg{width:1.3em}
+.two .unit:last-child,.two #doors>g:nth-child(n+3){display:none}.two .bank{grid-template-rows:48%;align-content:center}
+#tag{position:absolute;bottom:1.8%;left:50%;transform:translateX(-50%);font-size:clamp(10px,1.5vmin,14px);font-weight:650;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#122339ed;color:white;padding:4px 11px;border-radius:12px}
+section>svg{height:92%}.bed{display:none}.pickup .bed{display:block}.pickup #wiper{transform:translate(0,299px) scale(.75)}
+.suv>svg,.truck>svg{transform:scaleX(1.12)}.hatch>svg{transform:scaleY(.88)}.cab .bed{transform:translateY(-255px) scaleY(1.58)}
+.cab #wiper{transform:translate(0,255px) scale(.72)}
+@media(max-width:750px){#identity{display:none}#brand{width:17vw;max-width:12vh}header button{width:9vw;max-width:42px;max-height:42px}#meter{font-size:9px}#volt{font-size:9px}}
+@media(max-height:480px){#brand{width:15vh}#identity{display:none}}
+.pickup #stopLight{transform:translateY(39px)}.cab #stopLight{transform:translateY(43px)}#login{width:min(380px,93vw);padding:26px;border-radius:24px}#login svg{width:130px;display:block;margin:auto;color:var(--a)}#login::backdrop{background:radial-gradient(ellipse,#19384c,#06101d)}#login h2,#login p{text-align:center}#login h2{margin-bottom:0}#login label{display:block;font-weight:600}#login input{width:100%;margin:5px 0 14px;padding:12px;font-size:16px;border:1px solid #7891aa;border-radius:10px;user-select:text}#login fieldset{padding:0;margin:0;border:0}#loginError{color:#cf4752}#syncDot{color:var(--a);font-size:10px}#problem{position:fixed;inset:20% 8% auto;background:#70252a;color:white;padding:24px;border-radius:16px;z-index:100;cursor:pointer}#login button{min-height:42px}
+#sharing input:not([type=checkbox]){width:100%;border-radius:9px;border:1px solid #8ba1ac;padding:12px;font-size:16px;user-select:text}#sharing label{display:flex;align-items:center;gap:8px;font-weight:600}#allowPublic{width:20px;height:20px}#feedback{color:var(--a)}#privateArea[hidden]{display:none}
+/* DMK bateria responsiva v1 */
+header #volt,header button{height:min(90%,clamp(40px,5.5vw,52px));max-height:52px;border-radius:12px}
+header #volt{flex:none;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1;padding:0 9px}
+header #volt strong{white-space:nowrap;line-height:1;font-size:clamp(13px,1.5vw,17px);font-variant-numeric:tabular-nums}
+@media(max-width:750px){
+ header{gap:clamp(4px,1.45vw,9px)}
+ header #volt,header button{height:min(94%,clamp(36px,10.7vw,44px));border-radius:11px}
+ header button{width:clamp(30px,9.6vw,42px);flex:none}
+ header #volt{padding:0 6px;font-size:10px}
+ header #volt strong{font-size:clamp(12px,3.6vw,15px)}
+ header #meter{font-size:clamp(9px,2.55vw,11px)}
+ header #meter strong{font-size:clamp(15px,4.4vw,19px)}
+}
+@media(max-width:355px){header #brand{width:14vw}header #volt{padding:0 4px;font-size:9px}header{gap:4px}}
+@media(max-height:420px){header #volt{gap:1px;font-size:9px}header #volt strong{font-size:12px}}
+#welcome input,#welcome select,#lookup{width:100%;display:block;margin:6px 0 12px;padding:11px;border:1px solid #8fa1b4;border-radius:10px;font-size:16px;user-select:text}
+#welcome p{font-size:13px;line-height:1.45}#joinError{color:#ce4750}#records{overflow:auto;max-height:46dvh}#records div{padding:12px 0;border-top:1px solid #8397ac50;overflow-wrap:anywhere}#records small{display:block;margin-top:5px}
+#speedBox{position:absolute;bottom:1.6%;left:3%;background:#091b2f;color:#dbedff;font-size:clamp(10px,1.5vmin,15px);border-radius:10px;padding:4px 8px;white-space:nowrap}
+#speedBox strong{font:bold 1.55em monospace;color:#58f1ce}#tag{max-width:48%}
+@media(max-height:610px){.bank{bottom:15%}#speedBox{padding:2px 4px}}
+
+#welcome::backdrop{background:radial-gradient(circle at top,#20475d,#071322 80%)}
+#welcome{max-width:396px;padding:24px}#welcome .hero{display:flex;align-items:center;gap:16px;background:linear-gradient(115deg,#081624,#14495b);padding:20px;margin:-24px -24px 20px;color:#63ead2;letter-spacing:2px;font-size:11px;font-weight:700}
+.hero img{width:76px;border-radius:19px}.hero h2{color:white;margin:4px 0;font-size:24px;letter-spacing:-.8px}
+#welcome label{font-weight:600;font-size:13px}#welcome summary{font-size:12px;cursor:pointer}#welcome button.on{background:#007d70;color:white;border:none;padding:15px}
+#visitHistory h2{margin:0 0 4px}#lookup{margin:16px 0}#records div{padding:12px;margin-bottom:7px;background:#7996b51a;border-radius:12px;font-weight:700;overflow-wrap:anywhere}#records small{font-weight:450}#records small:last-child{color:var(--a)}#clearVisits{color:#eb5560}#clearVisits:disabled{opacity:.4}#pushNote{display:block;margin:7px 0}#garage{max-height:90dvh}
+html,body,dialog{touch-action:pan-x pan-y;overscroll-behavior:contain;-webkit-text-size-adjust:100%}
+@media(pointer:coarse){input,textarea,select{font-size:16px!important}button{-webkit-touch-callout:none}}
+main{padding-top:max(var(--gap),env(safe-area-inset-top));padding-bottom:max(var(--gap),env(safe-area-inset-bottom));padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+#map{pointer-events:none}
+#audioPanel{max-width:390px;max-height:90dvh;padding:22px}
+#audioPanel h2{font-size:24px;margin:8px 0 18px;letter-spacing:-.7px}
+.eq{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:2px;color:var(--a);font-weight:bold}.eq svg{width:26px}
+.mix{padding:15px;border-radius:16px;background:#839aba19;margin:12px 0;font-weight:650}
+.mix output{float:right;color:var(--a);font:700 16px monospace}
+.mix input{display:block;width:100%;padding:0;margin:8px auto;height:32px;accent-color:var(--a);touch-action:none}
+#audioPanel button{font-size:14px;min-height:42px;margin:0}
+#saveNote,#installHelp{font-size:13px;line-height:1.45}
+#intro{animation:fadeBrand 1.8s ease-out both}#intro svg{animation:markIn 1.5s ease-out both}#intro:after{content:"";width:110px;height:3px;border-radius:5px;background:#55e5ca;margin-top:28px;animation:fillLine 1.45s ease-out both}
+@keyframes fillLine{from{transform:scaleX(0)}}@keyframes markIn{from{opacity:0;transform:scale(.87) translateY(9px)}45%{opacity:1}}@keyframes fadeBrand{85%{opacity:1}100%{opacity:0}}
+#offer{padding:0;width:min(91vw,385px);max-height:92dvh;border-radius:26px;box-shadow:0 25px 60px #00132240}
+#offer[open]{animation:slideUp .28s ease-out}#offer::backdrop{background:#061525a8;backdrop-filter:blur(7px)}
+@keyframes slideUp{from{opacity:0;transform:translateY(18px)}}
+#appArt{height:clamp(120px,23dvh,195px);display:grid;place-items:center;background:radial-gradient(circle,#185464,#0b2034 70%);overflow:hidden;position:relative}
+#appArt:before{content:"";position:absolute;width:500px;height:500px;background:repeating-radial-gradient(circle,transparent 0 32px,#77ffea22 33px 34px);animation:markIn 1s ease-out}
+#appArt img{position:absolute;width:clamp(86px,14dvh,122px);border-radius:26%;border:1px solid #60dcca60;box-shadow:0 14px 30px #0005}
+#offerCopy{text-align:center;padding:22px}
+#offer h2{margin:0;font-size:23px;letter-spacing:-.7px}
+#offer p{line-height:1.5;margin:10px auto 19px;opacity:.83;font-size:14px}
+#offer button{display:flex;flex-direction:row;align-items:center;gap:10px;font-size:15px;font-weight:650;padding:14px 6px;border-radius:14px}
+#offer button[hidden]{display:none}
+#offer button svg{height:21px;width:21px;color:inherit}
+#offer #getApp{background:#007767;color:white;border:1px solid #007767}
+#offer #steps{text-align:left;border-radius:12px;background:#739aaa20;padding:12px;font-size:14px;line-height:1.5;margin:10px 0}
+@media(prefers-reduced-motion:reduce){#intro,#intro *,#intro:after,#offer[open],#appArt:before{animation:none}}
+#keyLogin:not([hidden]),#manageKeys{display:flex;flex-direction:row;gap:9px}#keyDialog{max-width:398px;max-height:92dvh}#keyDialog p{line-height:1.45;font-size:13px}#keyDialog input{font-size:16px;width:100%;padding:11px;border-radius:10px;border:1px solid #899eaf;margin:5px 0 12px;user-select:text}#keysBox div{display:flex;align-items:center;gap:6px;justify-content:space-between;overflow-wrap:anywhere}#keysBox button{flex:none;width:auto;color:#de4858;font-size:13px}#keyStatus{color:var(--a)}
+header{font-size:13px!important;justify-content:space-between}footer{padding:0 4%;font-size:13px!important}#off{background:#a82136;color:white;width:auto;padding:0 14px;height:78%;font-size:13px}#conn{padding:14px;width:100%;margin-top:12px;background:#06736c;color:white}#auth{width:min(90vw,360px);padding:24px}#auth input{width:100%;font-size:16px}#auth p{margin:12px 0}#tag{white-space:nowrap}button{touch-action:none}
+
+:root{--ink:#e6f2fc;--paper:#112338;--edge:#30465a;--sea:#48e2c1;--wash:#1d334a}
+.light{--ink:#15314a;--paper:#fff;--edge:#d5e2eb;--sea:#007867;--wash:#eff5f9}
+body{font-family:system-ui,sans-serif}
+header{gap:8px!important}#carname{flex:1;min-width:0;line-height:1.35}#carname strong,#carname small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#carname small{color:var(--sea);font-size:10px;font-weight:700;letter-spacing:.6px}
+header button{width:36px;height:36px;border-radius:50%;background:var(--paper);color:var(--ink);padding:7px}
+header button svg{width:20px;height:20px}#sound.muted{opacity:.45}
+#meter{flex:none;margin:0;text-align:center;font-size:10px}#meter strong{display:block;font:bold 17px monospace}
+main nav button{border-radius:13px;font-weight:600;gap:4px;box-shadow:0 2px 4px #18345009}
+main nav button.on,main .unit button.on{background:#ccf8e9!important;border-color:#17b691!important;color:#005849!important}
+main footer,html.light main footer{background:var(--paper);border:1px solid var(--edge);color:var(--ink);padding:0 12px;gap:6px}
+#st{font-size:11px;text-align:left;line-height:1.6}#st small{display:block;color:var(--sea);font-size:11px}
+#off{height:38px;padding:0 12px;background:#fff0ed;color:#a62e22;border:1px solid #f5c9c4;border-radius:12px;font-weight:700;font-size:12px}
+#tag{max-width:80%;overflow:hidden;text-overflow:ellipsis}
+#auth,#cfg{color:var(--ink);background:var(--paper);padding:22px;width:min(92vw,408px);max-height:90dvh;overflow:auto;border:1px solid var(--edge);border-radius:24px;box-shadow:0 16px 60px #04152742}
+dialog::backdrop{background:#081d36ae;backdrop-filter:blur(7px)}
+#auth{text-align:center;width:min(90vw,340px);padding:28px}
+dialog form{display:grid;gap:13px;text-align:inherit}dialog form h2,dialog form p{margin:0!important}dialog form p{font-size:13px;line-height:1.5}
+dialog form button,dialog form input,dialog form select{font:600 15px system-ui;width:100%;min-height:43px;border-radius:12px;padding:9px 11px;margin:0;background:var(--wash);border:1px solid var(--edge);color:var(--ink)}
+dialog form label{display:grid;gap:6px;font-size:12px;font-weight:650;margin:0;text-align:left}
+dialog form input[type=range]{min-height:24px;padding:0;accent-color:var(--sea)}
+dialog form .primary{background:#007965;color:white;border:none}
+#pin{letter-spacing:12px;text-align:center;font:700 26px monospace;letter-spacing:12px;padding-left:23px}
+.kicker{font:bold 11px system-ui;letter-spacing:1.6px;color:var(--sea);text-transform:uppercase}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}.duo>*{min-width:0}
+#cfg hr{width:100%;border:0;border-top:1px solid var(--edge);margin:1px 0}
+#result:empty{display:none}#result{color:#cf4939}
+#toast{position:fixed;top:12%;left:50%;transform:translateX(-50%);z-index:30;background:#0a2840;color:white;padding:12px 18px;border-radius:18px;font:600 14px system-ui;box-shadow:0 6px 16px #08233944;pointer-events:none;white-space:nowrap}
+@media(max-height:560px){#off{height:30px}#st,#st small{font-size:10px}header button{height:30px;width:30px}}
+#auth{padding:24px;width:min(94vw,365px);border-radius:28px;background:linear-gradient(155deg,#13384a,#0b192d 57%,#10283c);color:#edf9ff;border:1px solid #345366}
+#auth::backdrop{background:radial-gradient(at top,#17535b,#071628 70%)}
+#auth[open],#cfg[open],#pins[open]{animation:rise .25s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+#auth #login{width:100%;padding:0;gap:12px}#pad #conn{margin:0;padding:0}#login h2{font-size:23px;letter-spacing:-.7px}#login #hint{color:#b2ccd7;min-height:21px}
+#emblem svg{width:104px;display:block;margin:auto;color:#60f1cf}
+#dots{display:flex;justify-content:center;gap:14px;margin:4px 0 10px}#dots i{height:15px;width:15px;border-radius:50%;border:1.5px solid #83b8c7;transition:.15s}
+#dots i.fill{background:#52f0ca;box-shadow:0 0 16px #38f2c475;transform:scale(1.1)}
+#pad,#styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#pad button{border-radius:16px;min-height:clamp(42px,7vh,60px);background:#ffffff0b;color:white;border:1px solid #ffffff20;font:500 23px system-ui}
+#pad button:active{background:#0a8979;transform:scale(.95)}#pad #conn{color:#063534;background:#61e7ca;font-size:15px;font-weight:750}
+#login .kicker{color:#60eaca;font-size:10px}
+#styles button{padding:5px 0 7px;min-width:0;font-size:11px;display:grid;gap:2px;justify-items:center}
+#styles button svg{width:74%;height:32px}#styles button.selected{color:var(--sea);border:1.5px solid var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+#cfg #exit{color:#bf463f;background:#ffeeed;border:0}
+#cfg{padding:18px}#change{gap:10px}#change h2{font-size:21px}
+#pins{width:min(94vw,456px);background:var(--paper);color:var(--ink);max-height:88dvh;overflow:auto;border-radius:22px;padding:18px}
+#pins aside{position:sticky;top:-18px;background:var(--paper);padding:12px 0;display:flex;justify-content:space-between;align-items:center;z-index:1}
+#pins h3{font-size:14px;margin:16px 0 6px}#pins p{font-size:13px;line-height:1.5;margin:10px 0}
+#pins input{padding:12px;width:100%;background:var(--wash);border:1px solid var(--edge);color:var(--ink);font-size:16px;border-radius:10px}
+#pins article{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--edge);font-size:12px;align-items:center}
+#pins article b{font:600 12px monospace;color:var(--sea)}
+#pins article.lit{background:#bcf8e5;color:#003d32}#pins article.lit b{color:#035949}
+#pins #closePins,#cfg #mapBtn,#mapQuick{width:auto;padding:8px 10px;font-size:12px;color:var(--sea);background:var(--wash);border:1px solid var(--edge);border-radius:11px;min-height:34px}
+#st{flex:1}#off{padding:0 9px;white-space:nowrap}
+@media(max-height:580px){#login{gap:6px}#emblem svg{width:68px}#auth{padding:12px}#pad button{min-height:32px;padding:3px}#pad{gap:4px}}
+#ask{width:min(90vw,364px);padding:25px 22px 21px;background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:26px;text-align:center;box-shadow:0 24px 70px #04182d55}
+#ask[open]{animation:rise .23s ease-out}
+#askIcon,#symbol{display:grid;place-items:center;border-radius:50%;background:#d7f7ef;color:#006856}
+#askIcon{width:64px;height:64px;margin:0 auto 15px;box-shadow:0 0 0 7px #18b6980e}
+#askIcon svg{width:32px;height:32px}
+#askCar{font-size:11px;font-weight:750;color:var(--sea);letter-spacing:1px;text-transform:uppercase;overflow-wrap:anywhere}
+#askTitle{font:750 22px/1.17 system-ui;letter-spacing:-.5px;margin:9px 0}
+#askText{font:14px/1.5 system-ui;margin:0 auto 21px;opacity:.85}
+#ask button{width:100%;height:46px;padding:0 6px;border-radius:14px;font:650 14px system-ui}
+#reject{background:var(--wash);border:1px solid var(--edge);color:var(--ink)}
+#approve{background:#007461;color:white;border:0}
+#ask button:focus:not(:focus-visible){outline:none}
+#toast:not([hidden]){display:flex}
+#toast{top:clamp(14px,9dvh,88px);width:min(92vw,370px);gap:13px;align-items:center;padding:15px 16px;white-space:normal;box-shadow:0 10px 36px #04182d3d;background:#102b40;color:white;border:1px solid #355064;font-size:15px;text-align:left}
+#toast #detail{display:block;margin-top:3px;font:500 12px/1.35 system-ui;color:#abdfd9}
+#symbol{flex:none;width:38px;height:38px;font-size:21px}
+#toast.warning #symbol{background:#ffebd0;color:#9d470a}
+#toast.warning #detail{color:#ffdbad}
+#toast #feedback{color:#fff;font:700 15px/1.25 system-ui}#toast #detail{font-size:13px}
+footer #mapQuick,footer #off{height:clamp(34px,6vh,52px);width:clamp(50px,16vw,84px);padding:2px;display:grid;justify-items:center;align-content:center;gap:2px;border-radius:12px;font-size:10px}
+footer button svg,#chipLogo svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#chipLogo{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;color:var(--sea);background:var(--wash);position:relative}
+#chipLogo:after{position:absolute;right:0;top:0;content:"";border-radius:50%;width:8px;height:8px;background:#10b68a;animation:pulseBoard 1.8s infinite}
+#chipLogo.warn:after{background:#df8729;animation:none}
+@keyframes pulseBoard{60%{box-shadow:0 0 0 6px #10b68a00}0%{box-shadow:0 0 0 0 #10b68a99}}
+#st{line-height:1.24;min-width:0;font-size:12px}#st small{font-size:10px;margin-top:3px}
+#hw{padding:12px;background:var(--wash);border-radius:12px;margin:10px 0}
+#hw summary{font-weight:700;color:var(--sea);cursor:pointer}
+#hw label{display:block;margin:9px 0 0;font-size:12px;font-weight:600}
+#hw label[hidden]{display:none}
+#hw select,#setHW{margin-top:5px;padding:10px;border-radius:10px;font-size:13px;width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--edge)}
+#setHW{background:#006e5e;color:white}
+#hwInfo{font-weight:700}#pins article b{font-size:11px}
+@media(max-height:530px){footer button svg{display:none}footer #mapQuick,footer #off{height:28px;min-height:24px}#chipLogo{height:25px}}
+@media(prefers-reduced-motion:reduce){#chipLogo:after{animation:none}}
+#pulses{max-height:92dvh;overflow:auto;width:min(96vw,460px);border:1px solid var(--edge);padding:16px;background:var(--paper);color:var(--ink)}
+.pulseGrid{display:grid;grid-template-columns:1.45fr 1fr 1fr .75fr;align-items:center;gap:6px;font-size:12px}
+.pulseGrid span{font-size:11px;color:var(--sea);font-weight:650}
+#pulseGrid input{min-width:0;padding:4px;text-align:center;appearance:textfield}
+#pulseGrid input::-webkit-inner-spin-button{appearance:none}
+#wave{width:100%;height:42px;background:var(--wash);border-radius:10px}
+#pulseResult{color:#bc523c}#pulseResult:empty{display:none}
+#openPulse{min-height:35px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;color:var(--sea)}
+#battery{display:flex;flex-direction:column;justify-content:center;gap:3px;background:var(--wash);color:var(--sea);border:1px solid var(--edge);border-radius:12px;width:56px;flex:none;height:clamp(34px,6vh,52px);font:700 11px system-ui;white-space:nowrap;font-variant-numeric:tabular-nums}
+#battery svg{width:23px;height:15px}#battery.missing{color:var(--ink)}
+#battery #charge{fill:currentColor;stroke:none}#battery.missing #charge{display:none}
+#batCfg{background:var(--paper);color:var(--ink);max-height:90dvh;overflow:auto;width:min(92vw,380px);border:1px solid var(--edge)}
+#reading{padding:16px;border-radius:14px;background:var(--wash);text-align:center;font-weight:700;color:var(--sea)}
+#batMsg:empty{display:none}
+nav button:disabled{opacity:.58;cursor:not-allowed}
+@media(max-width:420px){main footer{padding:0 7px!important;gap:5px!important}footer #off,footer #mapQuick{width:47px}#chipLogo{width:28px}#st small{font-size:9px}}
+@media(max-width:340px){#chipLogo{display:none}footer #off,footer #mapQuick{width:42px}#battery{width:49px}}
+@media(max-height:530px){#battery{height:28px}#battery svg{display:none}}
+#reader{background:var(--wash);border:1px solid var(--edge);border-radius:17px;padding:13px;margin-bottom:12px}
+.scanHead{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.scanHead strong{display:block;font-size:15px}
+.scanHead small{display:block;font-size:11px;color:var(--sea);margin-top:3px}
+#reader button{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;width:auto;background:#007561;color:white;border-radius:12px;font:650 13px system-ui;min-height:42px;white-space:nowrap}
+#reader button[hidden]{display:none}#reader button:disabled{opacity:.6}
+#reader #usePCF{width:100%}
+#reader #scanBtn{flex-direction:row}#reader #scanBtn svg{width:17px;height:17px;color:#fff;stroke:white}
+#reader #scanMsg:empty,#reader #howScan:empty{display:none}
+#reader #scanMsg{font-weight:650;margin-bottom:0}
+#scanReport{color:var(--sea);font-weight:bold}
+#scanCards>div{border:1px solid var(--edge);border-radius:12px;padding:10px;background:var(--paper);margin-top:9px}
+#scanCards strong{font:750 16px monospace;color:var(--sea);margin-right:8px}
+#scanCards small{display:block;font-size:11px;margin-top:5px}
+.pinLevels{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin:9px 0 3px}
+.pinLevels span{background:var(--wash);padding:4px 0;border-radius:6px;text-align:center;font-size:10px}
+.pinLevels b{display:block;font-size:13px;color:var(--sea)}
+#reader select{width:100%;border-radius:10px;background:var(--paper);color:var(--ink);padding:10px 5px;border:1px solid var(--edge);font-size:14px;margin-top:5px}
+#reader label{font-weight:650;font-size:13px}
+#reader p{font-size:12px;line-height:1.45}
+#reader #plan{font-weight:650}
+#displayCfg{background:var(--wash);border:1px solid var(--edge);padding:13px;border-radius:16px;margin:4px 0 12px}
+#displayCfg summary{color:var(--sea);cursor:pointer;font-weight:700}
+#displayCfg button,#displayCfg select{width:100%;font:600 13px system-ui;min-height:40px;padding:7px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);border-radius:11px}
+#displayCfg #findLcd,#displayCfg #saveLcd{background:#007461;color:white}
+#displayCfg .screenSlot{padding:12px;border-radius:15px;background:var(--paper);margin:10px 0}
+#displayCfg .duo{margin:10px 0}
+#displayCfg label{font-size:12px}
+#displayCfg small{color:var(--sea);margin-left:9px}
+#displayCfg select{margin-top:5px}
+#displayCfg #consent{display:flex;align-items:center;margin:12px 0;gap:9px}
+#displayCfg #lcdCheck{width:19px;height:19px;accent-color:#007461}
+#lcdResult,#foundLcd{font-weight:650;color:var(--sea)}
+#displayCfg #restartLCD{margin-top:9px}#displayCfg #restartLCD[hidden]{display:none}</style><main><header><div id="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" role="img" aria-label="DMK Autos"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round"><path opacity=".4" d="M59 44A70 70 0 0 1 182 44M181 108A70 70 0 0 1 59 108"/><path class="trace" d="M10 91L17 58L55 52Q78 26 99 26H136Q149 26 177 51L211 57Q231 60 231 88H213M49 96H190"/><circle cx="35" cy="93" r="12"/><circle cx="204" cy="93" r="12"/></g><text x="119" y="87" font-family="Arial,sans-serif" font-weight="900" font-size="54" font-style="italic" text-anchor="middle" fill="currentColor">DMK</text><text x="124" y="122" font-size="20" letter-spacing="6" font-weight="bold" font-family="Arial" fill="currentColor" text-anchor="middle">AUTOS</text></svg></div><div id=carname><strong id=vehicle>Meu carro</strong><small id=reg>DMK ALTOS</small></div><div id=meter><strong id=giro>0</strong> RPM</div><button id=sound aria-label="Som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9H7L13 4V20L7 15H3ZM16 9Q20 12 16 15M19 6Q25 12 19 18"/></svg></button><button id=wifi aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7H7M13 7H22M2 17H12M18 17H22"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></button></header><section><div hidden role="status" id="notice"></div>
+<svg viewBox="-350 -70 700 580" aria-label="Carro visto de cima">
+<defs>
+<linearGradient id="metal"><stop stop-color="#435567"/><stop offset=".09" stop-color="#a8bac9"/><stop offset=".2" stop-color="#eaf1f6"/><stop offset=".55" stop-color="#bdcbd6"/><stop offset=".85" stop-color="#eff7fc"/><stop offset="1" stop-color="#53657a"/></linearGradient>
+<linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#506e87"/><stop offset=".6" stop-color="#0c1826"/><stop offset="1" stop-color="#1b3043"/></linearGradient>
+<g id="side"><rect x="78" y="60" width="24" height="73" rx="8" fill="#020508"/><rect x="78" y="345" width="24" height="73" rx="8" fill="#020508"/></g>
+<linearGradient id="tint" x2=".85" y2=".4"><stop stop-color="#214059"/><stop offset=".45" stop-color="#7ab0c9"/><stop offset=".56" stop-color="#52809d"/><stop offset="1" stop-color="#162c41"/></linearGradient>
+<g id="trim">
+<path fill="url(#metal)" d="M-99 131L-89 130Q-59 189 -62 240L-63 322L-86 394L-99 363Z"/>
+<path d="M-91 146Q-61 202 -68 263L-69 323L-87 376Q-97 292 -91 146" fill="#040c15" stroke="#516578" stroke-width="2"/>
+<path d="M-95 217v18m0 76v18" stroke="#4a6278" stroke-width="4" stroke-linecap="round"/>
+<path d="M-90 161Q-130 157 -122 179L-106 176L-91 168" fill="url(#metal)" stroke="#172534" stroke-width="3"/>
+<path d="M-99 246H-67" stroke="#354456" stroke-width="2"/>
+</g>
+</defs>
+<ellipse cy="250" rx="110" ry="231" fill="#050a11" style="filter:blur(13px)"/>
+<use href="#side"/><use href="#side" transform="scale(-1 1)"/>
+<path fill="url(#metal)" d="M-98 90Q-98 13 -62 7Q0 -7 62 7Q98 13 98 90V417Q98 464 74 474Q0 489 -74 474Q-98 464 -98 417Z"/>
+<path d="M-86 111L-68 47Q0 32 68 47L86 111Q0 90 -86 111" fill="none" stroke="#8497aa" stroke-width="2"/>
+<path id="front" d="M-85 49L-70 26L-37 19M85 49L70 26L37 19" fill="none" stroke="#efffff" stroke-width="9" style="filter:drop-shadow(0 0 6px cyan)"/>
+<path fill="#08111b" d="M-98 144V341H98V144Z"/>
+<path fill="url(#glass)" d="M-90 128Q0 89 90 128L64 201Q0 182 -64 201ZM-65 332H65L83 396Q0 422 -83 396Z"/>
+<rect x="-66" y="195" width="132" height="149" rx="22" fill="url(#metal)"/>
+<rect x="-55" y="207" width="110" height="109" rx="16" fill="url(#glass)"/>
+<path id="rear" d="M-86 431V449L-42 457H42L86 449V431" fill="none" stroke="#fa4255" stroke-width="8" style="filter:drop-shadow(0 0 6px red)"/>
+<use href="#trim"/><use href="#trim" transform="scale(-1 1)"/><g id="doors"></g>
+<g class="bed"><rect x="-91" y="301" width="182" height="136" rx="12" fill="url(#metal)"/><rect x="-80" y="311" width="160" height="118" rx="8" fill="#172737" stroke="#586d7b" stroke-width="4"/><path stroke="#3b4b5e" stroke-width="8" d="M-60 320v99M-40 320v99M-20 320v99M0 320v99M20 320v99M40 320v99M60 320v99"/></g><g id="wiper" transform="translate(0 396)"><path class="backBlade" d="M0 0L-55 -10" stroke="#050d17" stroke-width="6" stroke-linecap="round"/><circle r="5" fill="#243141"/></g>
+<defs><linearGradient id="light" x2="0" y2="1"><stop stop-color="#82dfff" stop-opacity="0"/><stop offset="1" stop-color="#bdfbff" stop-opacity=".75"/></linearGradient></defs>
+<path class="position" fill="none" stroke="#fff6cf" stroke-width="7" stroke-linecap="round" d="M-88 45L-76 22L-49 15M88 45L76 22L49 15"/><path class="fog" stroke="#ffec97" stroke-width="9" d="M-34 11H-14M14 11H34"/><path class="beam" fill="url(#light)" d="M-79 25L-148 -29H-22L-40 19M79 25L148 -29H22L40 19"/>
+<g stroke="#ffa623" stroke-width="11" stroke-linecap="round" style="filter:drop-shadow(0 0 6px orange)">
+<path class="signal l" d="M-91 58v17M-91 406v15"/><path class="signal r" d="M91 58v17M91 406v15"/></g>
+<path id="stopLight" stroke="red" stroke-width="8" d="M-39 398h78" style="filter:drop-shadow(0 0 6px red)"/>
+<g stroke="#070e18" stroke-linecap="round" stroke-width="5">
+<g transform="translate(-9 181)"><path class="blade" d="M0 0L-60 -8"/></g>
+<g transform="translate(59 181)"><path class="blade" d="M0 0L-60 -8"/></g></g>
+</svg><div id="speedBox"><strong id="speedValue">0</strong> km/h</div><div id="tag"></div><div class="bank"></div><div class="bank"></div></section><nav></nav><footer><span id=chipLogo><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9H15V15H9ZM9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22"/></svg></span><strong id=st>Conectando…</strong><button id=battery class=missing aria-label="Bateria e calibração"><svg viewBox="0 0 28 16"><rect x="1" y="2" width="22" height="12" rx="3"/><path d="M26 6v4"/><rect id=charge x="4" y="5" width="16" height="6" rx="1"/></svg><span id=vBat>— V</span></button><button id=mapQuick title="Mapa de pinos"><svg viewBox="0 0 24 24"><path d="M4 3V9H12V15M12 3V9H20V3M4 15H20M4 15V21M12 15V21M20 15V21"/></svg>Pinos</button><button id=off aria-label="Desligar tudo"><svg viewBox="0 0 24 24"><path d="M12 2V12M7 5A9 9 0 1 0 17 5"/></svg>Geral</button></footer></main>
+<div id=toast hidden role=status aria-live=polite><span id=symbol></span><div><strong id=feedback></strong><small id=detail></small></div></div>
+<dialog id=ask aria-labelledby=askTitle aria-describedby=askText><div id=askIcon></div><div id=askCar></div><h2 id=askTitle></h2><p id=askText></p><div class=duo><button id=reject autofocus>Cancelar</button><button id=approve>Confirmar</button></div></dialog>
+<dialog id=auth><form id=login><div id=emblem></div><div class=kicker>Central automotiva</div><h2>Acesse seu veículo</h2><p id=hint>Digite o PIN de quatro dígitos</p><input id=pin type=hidden><div id=dots><i></i><i></i><i></i><i></i></div><div id=pad><button id=conn>Entrar</button></div></form></dialog>
+<dialog id=pins><aside><strong id=mode>Mapa de pinos</strong><button id=closePins>Voltar</button></aside>
+<details id=displayCfg><summary>Visores LCD · 16×2 e 20×4</summary>
+<div id=parBox class=screenSlot hidden><b>Conexões da NodeMCU</b>
+<select id=parBus aria-label="Pinos I²C"><option value=0>SDA D7 · SCL D6</option><option value=1>SDA D2 · SCL D1</option></select>
+<p id=parInfo></p><label><input type=checkbox id=parConfirm> D5 livre, sem sensores, cargas ou 595</label>
+<button id=parSave>Salvar pinos para a próxima partida</button><p id=parResult role=status></p></div>
+<p id=displayGuide></p>
+<button id=findLcd>Ler LCD no I²C</button>
+<p id=foundLcd role=status></p>
+<div id=slots></div>
+<p>Use apenas adaptadores PCF8574 de LCD. Selecione um endereço exclusivo por visor. Não teste em placas de saídas.</p>
+<label id=consent><input type=checkbox id=lcdCheck> Conferi os endereços dos LCDs</label>
+<button id=saveLcd>Salvar e iniciar LCD</button><button id=restartLCD>Reiniciar LCD salvo</button><p role=status id=lcdResult></p>
+</details>
+<div id=reader>
+<div class=scanHead><div><strong>Expansores I²C</strong><small id=wirePins></small></div><button id=scanBtn type=button><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=2><circle cx=10 cy=10 r=7 /><path d="M15 15L21 21"/></svg><span>Ler PCF</span></button></div>
+<p id=howScan></p>
+<div id=scanReport aria-live=polite></div>
+<div id=scanCards></div>
+<div id=choices hidden>
+<p>Confira a inscrição no chip. A família indicada é uma estimativa pelo endereço. Placas com o mesmo endereço aparecem juntas.</p>
+<label>Como usar a placa<select id=role></select></label>
+<p id=plan></p>
+<button type=button id=usePCF>Salvar configuração</button>
+</div><p id=scanMsg role=status></p>
+</div>
+<p>Verde indica o sinal lógico enviado. Não há sensor de posição ou confirmação de carga. Use apenas LEDs com resistor de 1 kΩ.</p>
+<details id=how><summary>Como ligar a bancada</summary><p>Desligue o USB. Nos quatro 74HC595, ligue 16 e 10 a 3,3 V, 8 ao GND, capacitor de 100 nF entre 16 e 8. Ligue 9 ao 14 do CI seguinte. Use 10 kΩ de /OE para 3,3 V e de cada entrada de pulsos ao GND. Una o pino de habilitação ao GND para liberar as saídas. Não conecte a veículos.</p></details>
+<details id=hw><summary>Configuração manual</summary>
+<label>Saídas<select id=driver><option value=0>4 × 74HC595 · padrão</option><option value=1>1 PCF · luzes, buzina e freio</option><option value=2>1 PCF · quatro vidros</option><option value=3>1 PCF · travas e ignição</option><option value=4>1 PCF · limpador traseiro</option><option value=5>4 PCFs · todas as saídas</option><option value=6>Somente entradas PCF</option></select></label>
+<div id=i2c><label id=baseLabel>Primeira saída<select id=base></select></label>
+<label>Entradas A · sinais e travas<select id=portA></select></label><label>Entradas B · fins de curso dos vidros<select id=portB></select></label>
+<p>Cada endereço usa uma placa diferente. PCF8574 de 0x20 a 0x27 ou PCF8574A de 0x38 a 0x3F. Verifique A0–A2.</p></div>
+<p>Retire o jumper de habilitação antes de salvar. Desligue a alimentação para trocar a montagem.</p>
+<button id=setHW>Salvar para a próxima partida da placa</button><p id=hwInfo role=status></p></details>
+<div id=returns></div>
+<input id=findPin type=search placeholder="Buscar seta, vidro, mala…"><div id=rows></div></dialog>
+<dialog id=pulses><form id=pulseForm>
+<div class=kicker>Perfis de bancada · LEDs</div><h2>Sequência de pulsos</h2>
+<label>Perfil salvo<select id=slot></select></label>
+<label>Modelo, ano e versão<input id=pulseName required placeholder="Nome para identificar o teste" maxlength=32></label>
+<div class=pulseGrid id=pulseGrid><span>Função</span><span>Duração<br>ms</span><span>Pausa<br>ms</span><span>Qtd.</span></div>
+<p id=summaryPulse></p><canvas id=wave width=640 height=84></canvas>
+<p>100 a 1.000 ms por pulso ou pausa. Até 3 pulsos. Valores de teste sem especificação de fábrica. Remova o jumper de habilitação antes de salvar.</p>
+<p id=pulseResult role=status></p><div class=duo><button type=button id=backPulse>Voltar</button><button class=primary>Salvar e usar</button></div>
+</form></dialog>
+<dialog id=batCfg><form id=batForm><div class=kicker>Telemetria · Bateria</div><h2>Tensão da bateria</h2><div id=reading>Sem leitura</div><p id=adcPin></p><p>Use uma interface de medição protegida e linear. Nunca ligue a bateria diretamente ao pino. Confira a tensão de referência no multímetro antes de calibrar.</p><label>Tensão medida no multímetro (V)<input id=refV type=number inputmode=decimal min=1 max=30 step=0.01 required placeholder="Tensão de referência"></label><p id=batMsg role=status></p><div class=duo><button type=button id=backBat>Voltar</button><button class=primary>Calibrar</button></div><button type=button id=clearBat>Desativar leitura</button></form></dialog>
+<dialog id=cfg><form id=change><div class=kicker>DMK Altos · Configurações</div><div class=duo><h2>Meu veículo</h2><button type=button id=mapBtn>Mapa de pinos</button></div><div id=styles></div>
+<div class=duo><label>Modelo ou nome<input id=model maxlength=24 required></label><label>Placa<input id=plate maxlength=10></label></div>
+<div class=duo><label style="display:none">Carroceria<select id=kind><option value=sedan>Sedã</option><option value=hatch>Hatch</option><option value=suv>SUV</option><option value=cab>Picape simples</option><option value=double>Picape dupla</option><option value=truck>Caminhonete</option></select></label><label>Tema<select id=look><option value=light>Claro</option><option value=dark>Escuro</option></select></label><label>Portas<select id=count><option>2</option><option>4</option></select></label></div>
+<button type=button id=openPulse>Pulsos</button><hr><div class=kicker>Volumes</div>
+<div class=duo><label>Motor<input type=range id=engineVol></label><label>Buzina<input type=range id=hornVol></label></div>
+
+<hr><div class=kicker>Alterar PIN · opcional</div><div class=duo><label>PIN atual<input id=current type=password inputmode=numeric maxlength=4 autocomplete=off></label><label>Novo PIN<input id=next type=password inputmode=numeric maxlength=4 autocomplete=off></label></div>
+<p id=result role=status></p><div class=duo><button type=button id=cancel>Voltar</button><button class=primary id=save>Salvar</button></div><button id=exit type=button>Sair da conta</button></form></dialog>
 <style>
-:root{color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:#101418;color:#e8edf2;font:15px system-ui,sans-serif;padding:14px;max-width:520px;margin-inline:auto}
-h1{font-size:20px;margin:0}
-h2{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8b98a5;margin:18px 0 8px}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px}
-label{display:block;margin:10px 0 4px;color:#8b98a5;font-size:13px}
-input{width:100%;padding:11px;border-radius:10px;border:1px solid #2b343d;background:#171d23;color:inherit;font:inherit}
-input[type=checkbox]{width:auto;margin-right:8px}
-button{min-height:52px;border:1px solid #2b343d;border-radius:12px;background:#1b232b;color:inherit;font:inherit;touch-action:none;user-select:none;-webkit-user-select:none}
-button.on{background:#1d6fe0;border-color:#1d6fe0}
-button:disabled{opacity:.4}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.vidro{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:8px;align-items:center;margin-bottom:8px}
-#estado{font-size:13px;color:#8b98a5;text-align:right}
-[hidden]{display:none!important}
+#entrada{display:flex;flex-direction:column;align-items:center;gap:10px;width:min(320px,100%);margin:auto;text-align:center}
+#entrada[hidden],#entrada [hidden],#login[hidden]{display:none!important}
+#entrada img{width:210px;max-width:80%}
+#campos,#entrada details{display:flex;flex-direction:column;gap:10px;width:100%;text-align:left}
+#entrada details{display:block}
+#entrada summary{cursor:pointer;opacity:.7;font-size:13px;padding:4px 0}
+#entrada label{display:block;font-size:12px;opacity:.85}
+#entrada input:not([type=checkbox]){display:block;width:100%;height:44px;margin-top:4px;padding:0 12px;border-radius:12px;border:1px solid #46e5c755;background:transparent;color:inherit;font:inherit;user-select:text}
+#entrada .marca{display:flex;align-items:center;gap:8px}
+#entrada button{min-height:46px;width:100%;border-radius:14px;border:1px solid #46e5c755;background:transparent;color:inherit;font:600 15px system-ui;cursor:pointer}
+#entrada button.principal{background:#0b8f7a;border-color:#0b8f7a;color:#fff}
+#entrada #digital{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px}
+#digital svg{width:64px;height:64px;color:#0b8f7a}
+#situacao{min-height:20px;margin:0;font-size:13px}
+nav button.fora{opacity:.35}
+#openPulse,#displayCfg,#reader,#hw,#how{display:none!important}
+#battery{pointer-events:none}
+#entrada .marca input{flex:none;width:18px;height:18px;margin:0;padding:0;accent-color:#0b8f7a}
 </style>
-</head>
-<body>
-<header><h1>DMK Altos</h1><div id="estado">Desconectado</div></header>
-
-<form id="entrar">
- <label for="host">Servidor MQTT</label><input id="host" required autocapitalize="none" value="n71fa022.aka.us-east-1.emqxsl.com">
- <label for="porta">Porta WebSocket seguro</label><input id="porta" value="8084" inputmode="numeric" required>
- <label for="nome">Nome da placa</label><input id="nome" value="altos" required autocapitalize="none">
- <label for="usuario">Usuário</label><input id="usuario" value="altos" required autocapitalize="none" autocomplete="username">
- <label for="senha">Senha</label><input id="senha" type="password" required autocomplete="current-password">
- <label><input id="lembrar" type="checkbox">Lembrar a senha neste aparelho</label>
- <button style="width:100%;margin-top:8px">Entrar</button>
-</form>
-
-<main id="painel" hidden>
- <h2>Vidros · segure para mover</h2>
- <div id="vidros"></div>
- <h2>Portas e mala</h2>
- <div class="g2" id="travas"></div>
- <h2>Luzes e buzina</h2>
- <div class="g3" id="luzes"></div>
- <h2>Limpadores</h2>
- <div class="g3" id="limpadores"></div>
- <div class="g2" style="margin-top:18px"><button id="desligar">Desligar tudo</button><button id="sair">Sair</button></div>
-</main>
-
 <script>
+// Roda ANTES do painel: troca as chamadas HTTP da placa por MQTT. O painel nao sabe a diferenca.
 'use strict';
-const $=id=>document.getElementById(id);
-const txt=new TextEncoder(),dec=new TextDecoder();
+const Nuvem=(()=>{
+ const txt=new TextEncoder(),dec=new TextDecoder();
+ const app=(crypto.getRandomValues(new Uint32Array(1))[0]>>>1)+1;
+ const PADRAO='Meu carro||sedan|4|55|75|light';
+ const SEM_INTERNET=(1<<22)|(1<<23); // ignicao e partida
+ let ws=null,sobra=new Uint8Array(0),conf=null,querer=false,volta=0,ping=0,vivo=0;
+ let estado=null,info=null,visto=0,seq=0,enviada=0,enviadaEm=0;
+ const avisos={status:()=>{},pronto:()=>{},erro:()=>{}};
 
-// ---- MQTT 3.1.1 minimo sobre WebSocket (so o que o painel usa) ----
-const campo=s=>{const b=txt.encode(s);return[b.length>>8,b.length&255,...b]};
-function pacote(tipo,corpo){
- let n=corpo.length;const tam=[];
- do{let d=n%128;n=Math.floor(n/128);tam.push(n?d|128:d)}while(n);
- return new Uint8Array([tipo,...tam,...corpo]);
-}
-let ws=null,sobra=new Uint8Array(0),ping=0,conf=null,querer=false,volta=0;
-function conectar(){
- clearTimeout(volta);
- const url=conf.host.includes('://')?conf.host:`wss://${conf.host}:${conf.porta}/mqtt`;
- const u=new URL(url);
- if(u.protocol!=='wss:'&&!['localhost','127.0.0.1'].includes(u.hostname))return falha('Use conexão segura (wss)');
- status('Conectando…');
- const s=ws=new WebSocket(url,'mqtt');s.binaryType='arraybuffer';sobra=new Uint8Array(0);
- s.onopen=()=>s.send(pacote(0x10,[...campo('MQTT'),4,0xC2,0,30,
-  ...campo('app-'+app),...campo(conf.usuario),...campo(conf.senha)]));
- s.onmessage=e=>{
-  const novo=new Uint8Array(e.data),tudo=new Uint8Array(sobra.length+novo.length);
-  tudo.set(sobra);tudo.set(novo,sobra.length);sobra=tudo;
-  for(;;){
-   let n=0,mult=1,i=1;
-   for(;;i++,mult*=128){if(i>=sobra.length||i>4)return;n+=(sobra[i]&127)*mult;if(!(sobra[i]&128))break}
-   if(sobra.length<i+1+n)return;
-   receber(sobra[0],sobra.subarray(i+1,i+1+n));
-   sobra=sobra.slice(i+1+n);
-  }
- };
- s.onclose=()=>{
-  if(s!==ws)return;
-  clearInterval(ping);soltarTudo();placa=null;
-  if(querer){status('Sem conexão, tentando…');volta=setTimeout(conectar,3000)}
- };
-}
-function receber(tipo,c){
- if(tipo>>4===2){
-  if(c[1])return falha(c[1]===4||c[1]===5?'Usuário ou senha recusados':'Servidor recusou ('+c[1]+')');
-  ws.send(pacote(0x82,[0,1,...campo(`dmk/${conf.nome}/estado`),0]));
-  clearInterval(ping);ping=setInterval(()=>ws.send(new Uint8Array([0xC0,0])),20000);
-  $('entrar').hidden=true;$('painel').hidden=false;status('Aguardando a placa…');
-  guardar();
- }else if(tipo>>4===3){
-  const n=c[0]<<8|c[1];
-  let dado;try{dado=JSON.parse(dec.decode(c.subarray(2+n)))}catch{return}
-  if(dado.off){placa=null;soltarTudo();return status('Placa desligada')}
-  if(placa&&placa.sid!==dado.sid)soltarTudo();
-  placa=dado;visto=Date.now();
-  status(dado.local?'Painel local em uso':dado.erro?'Falha na PCF':dado.armado?'Pronto':'Saídas travadas (D5)');
+ const campo=s=>{const b=txt.encode(s);return[b.length>>8,b.length&255,...b]};
+ function pacote(tipo,corpo){
+  let n=corpo.length;const tam=[];
+  do{const d=n%128;n=Math.floor(n/128);tam.push(n?d|128:d)}while(n);
+  return new Uint8Array([tipo,...tam,...corpo]);
  }
-}
-function publicar(m){
- if(!placa||ws?.readyState!==1)return;
- ws.send(pacote(0x30,[...campo(`dmk/${conf.nome}/cmd`),...txt.encode(`${placa.sid},${app},${++seq},${placa.t},${m}`)]));
-}
-function falha(msg){querer=false;ws?.close();$('painel').hidden=true;$('entrar').hidden=false;status(msg)}
-const status=s=>$('estado').textContent=s;
+ const publicar=(assunto,texto)=>{if(ws?.readyState===1)ws.send(pacote(0x30,[...campo(`dmk/${conf.nome}/${assunto}`),...txt.encode(texto)]))};
 
-// ---- comandos ----
-const app=(crypto.getRandomValues(new Uint32Array(1))[0]>>>1)+1;
-let seq=0,placa=null,visto=0,mascara=0,enviada=0;
-const botoes=new Map();
-function mudar(bit,liga){
- const m=1<<bit;
- mascara=liga?mascara|m:mascara&~m;
- botoes.get(bit)?.classList.toggle('on',liga);
- enviar();
-}
-function enviar(){
- if(mascara||enviada){publicar(mascara);enviada=mascara}
-}
-function soltarTudo(){
- mascara=0;botoes.forEach(b=>b.classList.remove('on'));enviar();
-}
-setInterval(()=>{
- if(placa&&Date.now()-visto>3000){placa=null;soltarTudo();status('Placa sem resposta')}
- enviar();
-},250);
+ function conectar(){
+  clearTimeout(volta);
+  const url=conf.host.includes('://')?conf.host:`wss://${conf.host}:${conf.porta}/mqtt`;
+  const u=new URL(url);
+  if(u.protocol!=='wss:'&&!['localhost','127.0.0.1'].includes(u.hostname))return desistir('Use conexão segura (wss)');
+  avisos.status('Conectando…');
+  const s=ws=new WebSocket(url,'mqtt');s.binaryType='arraybuffer';sobra=new Uint8Array(0);
+  s.onopen=()=>s.send(pacote(0x10,[...campo('MQTT'),4,0xC2,0,30,...campo('app-'+app),...campo(conf.usuario),...campo(conf.senha)]));
+  s.onmessage=e=>{
+   const novo=new Uint8Array(e.data),tudo=new Uint8Array(sobra.length+novo.length);
+   tudo.set(sobra);tudo.set(novo,sobra.length);sobra=tudo;
+   for(;;){
+    let n=0,mult=1,i=1;
+    for(;;i++,mult*=128){if(i>=sobra.length||i>4)return;n+=(sobra[i]&127)*mult;if(!(sobra[i]&128))break}
+    if(sobra.length<i+1+n)return;
+    receber(sobra[0],sobra.subarray(i+1,i+1+n));
+    sobra=sobra.slice(i+1+n);
+   }
+  };
+  s.onclose=()=>{
+   if(s!==ws)return;
+   clearInterval(ping);clearInterval(vivo);estado=null;
+   if(querer){avisos.status('Sem conexão, tentando de novo…');volta=setTimeout(conectar,3000)}
+  };
+ }
+ function receber(tipo,c){
+  if(tipo>>4===2){
+   if(c[1])return desistir(c[1]===4||c[1]===5?'Usuário ou senha recusados':'O servidor recusou a conexão');
+   ws.send(pacote(0x82,[0,1,...campo(`dmk/${conf.nome}/estado`),0,...campo(`dmk/${conf.nome}/info`),0]));
+   clearInterval(ping);ping=setInterval(()=>ws.send(new Uint8Array([0xC0,0])),20000);
+   const chamar=()=>{if(!document.hidden)publicar('vivo','1')};
+   clearInterval(vivo);vivo=setInterval(chamar,3000);setTimeout(chamar,200);
+   avisos.status('Procurando o carro…');
+  }else if(tipo>>4===3){
+   const n=c[0]<<8|c[1],assunto=dec.decode(c.subarray(2,2+n)),dado=dec.decode(c.subarray(2+n));
+   if(assunto.endsWith('/info')){const [dados,perfis]=dado.split('\n');info={dados,perfis};return}
+   let d;try{d=JSON.parse(dado)}catch{return}
+   if(d.off){estado=null;return avisos.status('A placa está desligada')}
+   estado=d;visto=Date.now();
+   avisos.pronto();
+  }
+ }
+ function desistir(msg){parar();avisos.erro(msg)}
+ function parar(){querer=false;clearTimeout(volta);clearInterval(ping);clearInterval(vivo);ws?.close();ws=null;estado=info=null}
 
-function botao(onde,rotulo,bit,modo,pergunta){
- const b=document.createElement('button');b.type='button';b.textContent=rotulo;
- if(bit!==null)botoes.set(bit,b);
- if(modo==='segurar'){
-  const solta=()=>{if(mascara&(1<<bit))mudar(bit,false)};
-  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);mudar(bit,true)};
-  b.onpointerup=b.onpointercancel=b.onlostpointercapture=solta;
-  b.oncontextmenu=e=>e.preventDefault();
- }else if(modo==='pulso'){
-  b.onclick=()=>{if(pergunta&&!confirm(pergunta))return;mudar(bit,true);setTimeout(()=>mudar(bit,false),1200)};
- }else b.onclick=()=>mudar(bit,!(mascara&(1<<bit)));
- $(onde).append(b);return b;
-}
-['Motorista','Passageiro','Traseiro esq.','Traseiro dir.'].forEach((nome,i)=>{
- const d=document.createElement('div');d.className='vidro';d.id='v'+i;
- const s=document.createElement('span');s.textContent=nome;d.append(s);$('vidros').append(d);
- botao(d.id,'▲ Sobe',8+i*2,'segurar');botao(d.id,'▼ Desce',9+i*2,'segurar');
-});
-botao('travas','Travar portas',16,'pulso');
-botao('travas','Destravar portas',17,'pulso','Destravar as portas?');
-botao('travas','Travar mala',18,'pulso');
-botao('travas','Destravar mala',19,'pulso','Destravar a mala?');
-[['Posição',2],['Farol baixo',0],['Farol alto',1],['Seta esq.',4],['Seta dir.',5],['Milha',3]].forEach(([n,b])=>botao('luzes',n,b,'chave'));
-botao('luzes','Buzina',6,'segurar');
-[['Lento',20],['Rápido',21],['Traseiro',24]].forEach(([n,b])=>botao('limpadores',n,b,'chave'));
-$('desligar').onclick=soltarTudo;
-$('sair').onclick=()=>{soltarTudo();localStorage.removeItem('altos');$('senha').value='';falha('Desconectado')};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)soltarTudo()});
+ function comando(mascara){
+  if(!estado)return;
+  mascara=(mascara&~SEM_INTERNET)>>>0;
+  const agora=Date.now();
+  if(mascara===enviada&&(!mascara||agora-enviadaEm<230))return;
+  enviada=mascara;enviadaEm=agora;
+  publicar('cmd',`${estado.sid},${app},${++seq},${estado.t},${mascara}`);
+ }
+ const fresco=()=>estado&&Date.now()-visto<(document.hidden?60000:3500);
+ const perfilAtual=()=>{
+  const salvo=localStorage.getItem('altos.perfil')||info?.dados||PADRAO;
+  return salvo.split('|').length===7?salvo:PADRAO;
+ };
 
-// ---- acesso ----
-const campos=['host','porta','nome','usuario'];
-function guardar(){
- const d=Object.fromEntries(campos.map(c=>[c,conf[c]]));
- if($('lembrar').checked)d.senha=conf.senha;
- localStorage.setItem('altos',JSON.stringify(d));
-}
-$('entrar').onsubmit=e=>{
- e.preventDefault();
- conf=Object.fromEntries([...campos,'senha'].map(c=>[c,$(c).value.trim()]));
- querer=true;conectar();
-};
-try{
- const d=JSON.parse(localStorage.getItem('altos'))||{};
- for(const c of [...campos,'senha'])if(d[c])$(c).value=d[c];
- $('lembrar').checked=!!d.senha;
-}catch{}
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+ const resposta=(corpo,status=200)=>new Response(corpo,{status});
+ window.fetch=async(rota,op={})=>{
+  if(rota==='/retomar'||rota==='/sessao'){
+   if(!fresco())return resposta('',409);
+   return resposta(`nuvem|8266|${perfilAtual()}|${info?.perfis||'0'}`);
+  }
+  if(rota==='/io'){
+   if(!fresco())throw new Error('sem placa');
+   comando(Number(op.body)||0);
+   return resposta(JSON.stringify(estado));
+  }
+  if(rota==='/perfil'){
+   const p=new URLSearchParams(op.body);
+   if(p.get('novo'))return resposta('',400);
+   localStorage.setItem('altos.perfil',p.get('dados'));return resposta('OK');
+  }
+  if(rota==='/sair'){parar();return resposta('')}
+  return resposta('',403); // ajustes de montagem: so pelo Wi-Fi da placa
+ };
+
+ return{
+  SEM_INTERNET,avisos,
+  entrar(c){parar();conf=c;querer=true;conectar()},
+  parar,
+  get estado(){return estado},
+  get temInfo(){return !!info}
+ };
+})();
 </script>
-</body>
-</html>
+<script>
+const $=id=>document.getElementById(id),win=[]
+const panel=document.querySelector('section'),nav=document.querySelector('nav'),msg=document.createElement('span'),state={head:0,tail:0,power:0},keys={}
+function key(id,label,path,parent=nav){
+ const b=keys[id]=document.createElement('button')
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg><span>'+label+'</span>'
+ parent.append(b);b.onclick=()=>act(id);return b
+}
+const names=['Motorista','Passageiro','Tras. esq.','Tras. dir.']
+const motors=[[],[],[],[]],drawGlass=[];const levels=[100,100,100,100]
+names.forEach((name,i)=>{
+ const shape=i<2?'M-89 160Q-69 197 -70 240H-90Z':'M-90 252H-70L-71 322L-86 362Z'
+ doors.insertAdjacentHTML('beforeend',`<g transform="scale(${i%2?-1:1} 1)"><clipPath id="cut${i}"><path d="${shape}"/></clipPath><g clip-path="url(#cut${i})"><rect class="pane" x="-91" y="140" width="23" height="230" fill="url(#tint)" stroke="#66ffda" stroke-width="2"/></g></g>`)
+ const pane=doors.lastChild.querySelector('.pane')
+ const unit=document.createElement('div');unit.className='unit'
+ unit.innerHTML=`<strong>${name}</strong><svg class="glass" viewBox="0 0 62 32"><defs><clipPath id="frame${i}"><path d="M3 28V19L18 4H58V28Z"/></clipPath></defs><g clip-path="url(#frame${i})"><rect width="62" height="32" fill="#050d15"/><g class="sheet"><rect y="4" width="62" height="28" fill="url(#tint)"/><path stroke="#63ffda" stroke-width="3" d="M0 5H62"/><path stroke="#fff6" stroke-width="3" d="M31 7L20 24M39 7L28 24"/></g></g><path d="M3 28V19L18 4H58V28Z" fill="none" stroke="#a3bacb" stroke-width="2"/></svg>`
+ document.querySelectorAll('.bank')[i%2].append(unit)
+ drawGlass[i]=v=>{levels[i]=v;
+   pane.style.transform='translateX('+(-24*(1-v/100))+'px)'
+   unit.querySelector('.sheet').setAttribute('transform','translate(0 '+(100-v)*.25+')')
+ }
+ for(let up of [true,false]){
+ const b=document.createElement('button')
+ b.setAttribute('aria-label',(up?'Subir':'Descer')+' vidro · '+name)
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 20V11L9 4H22V20Z"/><path transform="'+(up?'':'translate(0 24) scale(1 -1)')+'" d="M13 16V8M9 12L13 8L17 12"/></svg>'
+
+ const n=8+i*2+(up?0:1)
+ unit.append(b);win.push([b,n])
+ let press=null
+ b.onpointerdown=e=>{if(hwMode>0&&![2,5].includes(hwMode)){toast('Vidros sem módulo de saída');return}if(!ready){toast('Saídas desabilitadas');return}if(e.button!==0)return;b.setPointerCapture(e.pointerId);press=performance.now();startGlass(i,up);feedback('window',(up?'Subir':'Baixar')+' vidro · '+name,3<<(8+2*i));tick()}
+ b.onpointerup=()=>{if(press!==null&&performance.now()-press>=280)stopGlass(i);press=null}
+ b.onlostpointercapture=b.onpointercancel=()=>{if(press!==null)stopGlass(i);press=null}
+ b.onclick=e=>{if(!e.detail&&ready)startGlass(i,up)}
+ b.oncontextmenu=e=>e.preventDefault()
+ }
+})
+key('power','Ignição','M12 2V11M7 5A9 9 0 1 0 17 5')
+key('lock','Travar todas','M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10M12 14V17')
+const horn=key('horn','Buzina','M3 9H8L16 4V20L8 15H3ZM8 9V15M19 9Q22 12 19 15M6 15L8 21H11L9 16')
+key('head','Farol baixo','M11 5Q23 5 22 12Q22 19 11 19Q8 12 11 5ZM2 8L7 6M2 13L7 11M2 18L7 16')
+key('tail','Posição','M8 6Q0 12 8 18H10V6ZM16 6Q24 12 16 18H14V6ZM2 5L4 7M2 19L4 17M22 5L20 7M22 19L20 17')
+key('brake','Freio','M12 9V13M12 16V16.2M19 12A7 7 0 1 1 5 12A7 7 0 1 1 19 12M4 5Q-2 12 4 19M20 5Q26 12 20 19')
+key('left','Esquerda','M2 12L12 3V8H22V16H12V21Z')
+key('alarm','Pisca-alerta','M12 3L23 21H1ZM12 10V14M12 17V17.2')
+key('right','Direita','M22 12L12 3V8H2V16H12V21Z')
+key('wipe','Dianteiro','M2 7Q12 1 22 7L18 18Q12 15 6 18ZM12 20L17 10')
+key('back','Traseiro','M3 6Q12 4 21 6L22 18H2ZM12 20L6 10M6 8L9 14')
+key('trunk','Mala','M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7M12 14V17')
+key('high','Farol alto','M11 5Q23 5 22 12Q22 19 11 19Q8 12 11 5ZM2 6H7M2 10H7M2 14H7M2 18H7')
+key('mile','Milha','M11 5Q23 5 22 12Q22 19 11 19Q8 12 11 5ZM2 8H8M2 12H8M2 16H8M5 4Q2 8 5 12T5 20')
+
+key('start','Partida','M6 3L20 12L6 21Z')
+;['head','high','mile','left','alarm','right','wipe','back','tail','lock','trunk','horn','brake','power','start'].forEach(id=>nav.append(keys[id]))
+const bits={head:1,high:2,tail:4,mile:8,left:16,right:32,alarm:48,horn:64,brake:128,lock:196608,trunk:786432,wipe:3145728,power:4194304,start:8388608,back:16777216}
+let physical=false
+let profile=[],token='',running=false,muted=false,ctx,motor,gain,noticeTimer
+function audio(){
+ try{
+ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();motor=ctx.createOscillator();motor.type='sawtooth';gain=ctx.createGain();gain.gain.value=0;motor.connect(gain);gain.connect(ctx.destination);motor.start()}
+ ctx.resume()
+ }catch{}
+}
+function tone(hz,len,vol){
+ if(!ctx||muted||!vol)return
+ const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime
+ o.frequency.value=hz;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+len)
+ o.connect(g);g.connect(ctx.destination);o.start();o.stop(t+len)
+}
+let chip='8266',previousSignal=false
+function storeSession(v){try{if(v)localStorage.setItem('dmk.session',v);else localStorage.removeItem('dmk.session')}catch{}}
+function saved(){try{return localStorage.getItem('dmk.session')||''}catch{return ''}}
+function updateDots(){[...$('dots').children].forEach((el,i)=>el.classList.toggle('fill',i<$('pin').value.length))}
+function digit(k){
+ if(!$('auth').open||$('conn').disabled)return
+ tick()
+ const f=$('pin')
+ if(k==='⌫')f.value=f.value.slice(0,-1)
+ else if(f.value.length<4)f.value+=k
+ updateDots()
+ if(f.value.length===4)$('login').requestSubmit()
+}
+$('emblem').innerHTML=$('brand').innerHTML
+for(const k of '123456789⌫0'){
+ const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>digit(k);$('pad').insertBefore(b,$('conn'))
+}
+document.addEventListener('keydown',e=>{if($('auth').open&&/^(\d|Backspace)$/.test(e.key)){e.preventDefault();digit(e.key==='Backspace'?'⌫':e.key)}})
+const silhouettes=['M5 29L9 21L30 17L44 6H69L86 18L111 22L115 31','M5 30L9 20L27 17L42 6H86L98 18L100 31','M4 32L8 19L24 16L42 4H94L109 18L111 32','M4 32L7 19L25 16L37 4H55L58 18H113V32','M4 32L7 19L25 16L37 4H74L78 18H113V32','M3 32L5 15H26L36 3H80L83 14H115V32']
+for(const [i,opt] of [...$('kind').options].entries()){
+ const b=document.createElement('button');b.type='button'
+ b.innerHTML='<svg viewBox="0 0 120 44" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round"><path d="'+silhouettes[i]+'H5Z" fill="currentColor" fill-opacity=".09"/><path d="M43 8L35 17H53V8"/><circle cx="24" cy="32" r="8" fill="var(--paper)"/><circle cx="'+(i===1?80:91)+'" cy="32" r="8" fill="var(--paper)"/></svg>'+opt.text
+ b.onclick=()=>{tick();$('kind').value=opt.value;$('kind').onchange();selectStyle()};$('styles').append(b)
+}
+function selectStyle(){[...$('styles').children].forEach((b,i)=>b.classList.toggle('selected',$('kind').selectedIndex===i))}
+let lines=[]
+const eventsDMK=['Travar portas','Destravar portas','Travar mala','Destravar mala']
+let activeSlot=0,models=[],viewRow=0
+function parseModels(a){
+ activeSlot=Number(a.shift()||0)
+ models=Array.from({length:6},(_,i)=>({name:a.shift()||(i?'':'Bancada'),events:eventsDMK.map(()=>[+(a.shift()||400),+(a.shift()||250),+(a.shift()||1)])}))
+ $('slot').replaceChildren()
+ models.forEach((m,i)=>$('slot').add(new Option((i===activeSlot?'✓ ':'')+(m.name||'Livre '+(i+1)),i)))
+ $('openPulse').textContent='Pulsos · '+models[activeSlot].name
+}
+function eventIndex(id){return id==='lock'?Number(locked):2+Number(boot)}
+function pulseLength(i){
+ const [d,p,n]=models[activeSlot].events[i]
+ return d*n+p*(n-1)+180
+}
+function drawWave(i){
+ viewRow=i
+ const [d,p,n]=['d','p','n'].map(x=>Number($('seq'+i+x).value))
+ const ctx=$('wave').getContext('2d');ctx.clearRect(0,0,640,84)
+ if(!n||n>3||!d||!p){$('summaryPulse').textContent='Confira os valores.';return}
+ const t=n*d+(n-1)*p
+ $('summaryPulse').textContent=eventsDMK[i]+' · '+n+' × '+d+' ms · total '+t+' ms'
+ ctx.strokeStyle='#0aa38d';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,68)
+ for(let j=0;j<n;j++){
+ const x=14+612*j*(d+p)/t,y=x+612*d/t
+ ctx.lineTo(x,68);ctx.lineTo(x,14);ctx.lineTo(y,14);ctx.lineTo(y,68)
+ }
+ ctx.lineTo(640,68);ctx.stroke()
+}
+eventsDMK.forEach((name,i)=>{
+ const label=document.createElement('strong');label.textContent=name;$('pulseGrid').append(label)
+ for(const x of ['d','p','n']){
+ const input=document.createElement('input');input.type='number';input.inputMode='numeric';input.id='seq'+i+x;input.required=true
+ input.min=x==='n'?1:100;input.max=x==='n'?3:1000;input.setAttribute('aria-label',name+' '+({d:'duração',p:'pausa',n:'quantidade'})[x])
+ input.oninput=input.onfocus=()=>drawWave(i);$('pulseGrid').append(input)
+ }
+})
+function editSlot(){
+ const m=models[+$('slot').value]
+ $('pulseName').value=m.name||[$('model').value,$('plate').value].join(' ').trim()
+ m.events.forEach((a,i)=>a.forEach((v,j)=>$('seq'+i+'dpn'[j]).value=v))
+ $('pulseResult').textContent='';drawWave(0)
+}
+$('slot').onchange=editSlot
+$('openPulse').onclick=()=>{$('slot').value=activeSlot;editSlot();$('pulses').showModal()}
+$('backPulse').onclick=()=>$('pulses').close()
+$('pulseForm').onsubmit=async e=>{
+ e.preventDefault()
+ const body=new URLSearchParams({idx:$('slot').value,nome:$('pulseName').value.trim()})
+ for(let i=0;i<4;i++)for(const x of 'dpn')body.set(i+x,$('seq'+i+x).value)
+ try{
+ const r=await fetch('/pulsos',{method:'POST',body,headers:{'X-DMK':token}})
+ if(!r.ok){$('pulseResult').textContent=r.status===409?'Desabilite as saídas antes de salvar.':'Revise o nome e os valores.';return}
+ parseModels((await r.text()).split('|'));$('pulses').close()
+ }catch{$('pulseResult').textContent='Verifique a conexão.'}
+}
+
+let adc=0,inhibit=true,lastRPM=0
+$('battery').onclick=()=>{tick();$('adcPin').textContent=chip==='32'?'Entrada GPIO36 · ESP32':'Entrada A0 · NodeMCU';$('batMsg').textContent='';$('refV').value='';$('batCfg').showModal()}
+$('backBat').onclick=()=>$('batCfg').close()
+async function calibrate(v){
+ if(v&&(!adc||v>50000)){$('batMsg').textContent='Sinal ausente ou fora da faixa.';return}
+ try{
+ const r=await fetch('/bateria',{method:'POST',headers:{'X-DMK':token},body:new URLSearchParams({esc:v})})
+ if(!r.ok)throw Error()
+ $('batCfg').close();toast(v?'Bateria calibrada':'Leitura desativada')
+ }catch{$('batMsg').textContent='Falha ao gravar na placa.'}
+}
+$('batForm').onsubmit=e=>{e.preventDefault();if(!adc){$('batMsg').textContent='Aguardando sinal válido.';return}calibrate(Math.round(+$( 'refV').value*100000/adc))}
+$('clearBat').onclick=()=>calibrate(0)
+function telemetry(d){
+ adc=d.adc||0
+ const ok=d.esc&&d.volts>0
+ $('battery').classList.toggle('missing',!ok)
+ $('vBat').textContent=ok?d.volts.toFixed(1).replace('.',',')+' V':'— V'
+ $('reading').textContent=(ok?d.volts.toFixed(2).replace('.',',')+' V':d.esc?'Sem leitura':'Medição desligada')+' · '+(adc?'ADC '+adc+(chip==='32'?' mV':''):'Sem sinal válido')
+ lastRPM=Number(d.rpm)||0
+ running=lastRPM>0
+ inhibit=running||!!d.bloq
+ if(inhibit&&pending&&(pending.id==='start'||(pending.id==='power'&&!pending.power&&running))){cancelAsk();toast('Partida bloqueada','Rotação detectada ou comando já utilizado.',true)}
+ if(inhibit&&!(d.aceitos&bits.start))mask&=~bits.start
+ keys.start.disabled=inhibit
+ keys.start.lastChild.textContent=inhibit?'Bloqueada':'Partida'
+ keys.start.title=inhibit?'Partida bloqueada':'Dar partida'
+ keys.power.lastChild.textContent=mask&bits.power?'Desligar':'Ignição'
+ keys.power.disabled=running&&!(mask&bits.power)
+}
+const armName=()=>chip==='32'?'GPIO27':'D5'
+let lcds=[0,0],lcdSeen=false,seenLCD=[],lcdPending=false
+const fmtLcd=v=>v&64?'20×4':'16×2'
+const lcdBusy=a=>a&&(portA===a||portB===a||(hwMode>0&&hwMode<6&&a>=baseAddr&&a<baseAddr+(hwMode===5?4:1)))
+function selection(){return [0,1].map(i=>+$('la'+i).value?(+$('la'+i).value|+$('ls'+i).value):0)}
+function reserved(a){return [...lcds,...selection()].some(v=>(v&63)===a)}
+for(let i=0;i<2;i++){
+ const div=document.createElement('div');div.className='screenSlot'
+ div.innerHTML='<strong>LCD '+(i+1)+'</strong><small id="health'+i+'"></small><div class=duo><label>Endereço<select id=la'+i+'></select></label><label>Formato<select id=ls'+i+'><option value=0>16×2</option><option value=64>20×4</option></select></label></div><button id=try'+i+'>Testar LCD '+(i+1)+'</button>'
+ $('slots').append(div)
+ $('la'+i).add(new Option('Desligado',0))
+ for(const lo of [32,56])for(let j=0;j<8;j++)$('la'+i).add(new Option(hex(lo+j),lo+j))
+ $('la'+i).onchange=$('ls'+i).onchange=()=>{$('lcdCheck').checked=false;$('lcdResult').textContent='';if(found.length)showPlans()}
+ $('try'+i).onclick=()=>processLcd(i+1)
+}
+let altBus=false,parLoaded=false
+$('parBus').onchange=()=>{
+ $('parConfirm').checked=false
+ $('parInfo').textContent=$('parBus').value==='1'?'Velocidade D6 · RPM D7 · 595 indisponível':'Velocidade D1 · RPM D2'
+}
+$('parSave').onclick=async()=>{
+ const out=$('parResult')
+ if(!$('parConfirm').checked){out.textContent='Confirme a montagem em bancada.';return}
+ try{
+ const r=await fetch('/par',{method:'POST',headers:{'X-DMK':token},body:new URLSearchParams({par:$('parBus').value})})
+ out.textContent=r.ok?'Salvo. Desligue a placa, ajuste os fios e religue.':'Confira D5 e reinicie antes de tentar novamente.'
+ }catch{out.textContent='Sem comunicação com a placa.'}
+}
+function lcdState(d){
+ if(!parLoaded&&chip==='8266'&&d.par!==undefined){
+  parLoaded=true;altBus=!!d.par;$('parBox').hidden=false;$('parBus').value=altBus?'1':'0';$('parBus').onchange();scanGuide();mapBoard()
+ }
+ const vals=d.lcd||[0,0,0,0]
+ if(!lcdSeen||vals[0]!==lcds[0]||vals[1]!==lcds[1]){
+  lcdSeen=true;lcds=vals.slice(0,2)
+  lcds.forEach((v,i)=>{$('la'+i).value=v&63;$('ls'+i).value=v&64})
+  mapBoard()
+ }
+ for(let i=0;i<2;i++)$('health'+i).textContent=vals[i]?hex(vals[i]&63)+' · '+fmtLcd(vals[i])+(vals[i+2]?' · I²C OK':' · sem resposta'):'Não configurado'
+ $('restartLCD').hidden=!lcds.some(Boolean);
+ $('displayGuide').textContent=(chip==='32'?'SDA 23 · SCL 21':(altBus?'SDA D2 · SCL D1':'SDA D7 · SCL D6'))+'. Retire o jumper '+armName()+'–GND. Ligue um LCD por vez para reconhecer o endereço. Use conversor de nível para I²C de 5 V.'+(hwMode===0?' Os LCDs usam os pinos do 74HC595 e desativam esse modo.':'')
+}
+function reportLcd(devices){
+ seenLCD=devices.map(([a])=>a)
+ const free=seenLCD.filter(a=>!lcdBusy(a))
+ $('foundLcd').textContent=free.length?'Endereços livres para conferir: '+free.map(hex).join(', ')+'. O endereço não identifica o tipo de módulo.':'Nenhum endereço livre respondeu. Verifique os fios e os endereços já usados.'
+ for(let i=0;i<2;i++){
+  for(const opt of $('la'+i).options){
+   const a=+opt.value;if(!a)continue
+   opt.disabled=!!lcdBusy(a)
+   opt.textContent=hex(a)+(lcdBusy(a)?' · PCF':free.includes(a)?' · OK':'')
+  }
+ }
+ if(free.length===1&&!selection().some(Boolean))$('la0').value=free[0]
+ $('lcdCheck').checked=false
+}
+$('findLcd').onclick=async()=>{
+ const btn=$('findLcd');btn.disabled=true;$('foundLcd').textContent='Lendo o barramento…';$('lcdResult').textContent=''
+ try{
+ const r=await fetch('/ler-pcf',{method:'POST',headers:{'X-DMK':token},cache:'no-store'})
+ if(!r.ok){$('foundLcd').textContent=r.status===409?'Retire o jumper de habilitação e aguarde.':'Confira SDA, SCL e a conexão.';return}
+ reportLcd(await r.json());if(found.length)showPlans()
+ }catch{$('foundLcd').textContent='Falha na leitura do ESP.'}finally{btn.disabled=false}
+}
+$('restartLCD').onclick=async()=>{
+ const msg=$('lcdResult')
+ if(!lcds.some(Boolean)){msg.textContent='Leia o LCD, escolha o endereço e salve primeiro.';return}
+ $('restartLCD').disabled=true
+ try{
+ const r=await fetch('/lcd-reiniciar',{method:'POST',headers:{'X-DMK':token}})
+ msg.textContent=r.ok?'Reiniciando o visor. Procure DMK ALTOS. Se o I²C responder sem texto, confira o contraste e o adaptador.':'Retire o jumper de habilitação. Se trocou o expansor, reinicie o ESP.'
+ }catch{msg.textContent='Sem comunicação com o ESP.'}finally{$('restartLCD').disabled=false}
+}
+$('saveLcd').onclick=()=>processLcd(0)
+async function processLcd(teste){
+ const [x,y]=selection(),msg=$('lcdResult')
+ if(lcdPending){msg.textContent='Reinicie a placa antes de alterar novamente.';return}
+ if(teste&&![x,y][teste-1]){msg.textContent='Escolha o endereço do visor.';return}
+ if((x&&(x&63)===(y&63))||lcdBusy(x&63)||lcdBusy(y&63)){msg.textContent='Endereço repetido ou ocupado por um expansor.';return}
+ if((x||y)&&!$('lcdCheck').checked){msg.textContent='Confira os endereços e marque a caixa de confirmação.';return}
+ const controls=$('displayCfg').querySelectorAll('button');controls.forEach(b=>b.disabled=true)
+ try{
+ const r=await fetch('/lcd',{method:'POST',headers:{'X-DMK':token},body:new URLSearchParams({x,y,teste})})
+ if(!r.ok){msg.textContent=({409:'Retire o jumper ou reinicie se já salvou uma configuração.',412:'Toque em Ler LCD primeiro.',503:'Sem resposta. Confira alimentação e endereço.',400:'Endereço inválido ou já usado.'})[r.status]||'Não foi possível salvar.';return}
+ if(teste)msg.textContent='Teste enviado. Confira DMK, endereço e caracteres no visor. Se estiver em branco, ajuste o contraste.'
+ else{msg.textContent=x||y?'Configuração salva. A abertura DMK ALTOS começa agora.':'LCD desativado. Para voltar ao 74HC595, desligue e refaça a montagem.'}
+ }catch{msg.textContent='Sem comunicação com o ESP.'}finally{controls.forEach(b=>b.disabled=false)}
+}
+
+let found=[],plans=[]
+function scanGuide(){
+ $('wirePins').textContent=chip==='32'?'SDA 23 · SCL 21':(altBus?'SDA D2 · SCL D1':'SDA D7 · SCL D6')
+ $('howScan').textContent='Retire o jumper '+armName()+'–GND. Use somente PCFs em 3,3 V.'+(hwMode===0?' A busca pausa o 74HC595 até reiniciar.':'')
+}
+function addPlan(m,a,b,c,title){
+ const list=[]
+ if(m!==6)list.push('Saída '+hex(a)+(m===5?' a '+hex(a+3):''))
+ if(b)list.push('Entrada A '+hex(b))
+ if(c)list.push('Entrada B '+hex(c))
+ plans.push({m,a,b,c,desc:list.join(' · ')})
+ $('role').add(new Option(title,plans.length-1))
+}
+function showPlans(){
+ plans=[];$('role').replaceChildren()
+ const addresses=found.map(v=>v[0]).filter(a=>!reserved(a))
+ if(!addresses.length){$('choices').hidden=true;return}
+ const desc=['Luzes, buzina e freio','Quatro vidros','Travas, limpadores e ignição','Limpador traseiro']
+ for(const a of addresses){
+  if((a&7)>4||![1,2,3].every(n=>addresses.includes(a+n)))continue
+  const rest=addresses.filter(x=>x<a||x>a+3)
+  if(rest.length)addPlan(5,a,rest[0],rest[1]||0,'4 saídas + '+Math.min(2,rest.length)+' entrada(s) · '+hex(a))
+  addPlan(5,a,0,0,'4 placas de saída · '+hex(a))
+ }
+ if(addresses.length>=2)addPlan(6,32,addresses[0],addresses[1],'Duas entradas · sinais e vidros')
+ for(const a of addresses){
+  const prefix=addresses.length===1?'':hex(a)+' · '
+  desc.forEach((name,i)=>addPlan(i+1,a,0,0,prefix+name))
+  addPlan(6,32,a,0,prefix+'Entrada A · sinais e travas')
+  addPlan(6,32,0,a,prefix+'Entrada B · sensores dos vidros')
+ }
+ const actual=[portA,portB].filter(Boolean)
+ if(hwMode>0&&hwMode!==6)for(let i=0;i<(hwMode===5?4:1);i++)actual.push(baseAddr+i)
+ if(actual.length&&actual.every(a=>addresses.includes(a))){
+  addPlan(hwMode,baseAddr,portA,portB,'Manter funções atuais')
+  $('role').selectedIndex=plans.length-1
+ }else if(actual.length)$('scanMsg').textContent='Algum endereço configurado não respondeu. Confira a fiação antes de alterar.'
+ $('choices').hidden=false;$('role').onchange()
+}
+$('role').onchange=()=>{
+ const p=plans[+$('role').value]
+ const same=p.m===hwMode&&p.a===baseAddr&&p.b===portA&&p.c===portB
+ $('usePCF').hidden=same
+ $('plan').textContent=same?p.desc+'. Configuração já ativa.':p.desc+'. Substitui a configuração de expansores anterior. Para outras combinações, use a configuração manual.'
+}
+$('usePCF').onclick=async()=>{
+ const p=plans[+$('role').value]
+ if(!p||!live)return
+ $('usePCF').disabled=$('scanBtn').disabled=true
+ try{
+ const {m,a,b,c}=p
+ const r=await fetch('/expansor',{method:'POST',headers:{'X-DMK':token},body:new URLSearchParams({m,a,b,c})})
+ if(!r.ok){$('scanMsg').textContent=r.status===409?'Retire o jumper '+armName()+'–GND antes de salvar.':'Não foi possível salvar. Refaça a leitura.';return}
+ $('choices').hidden=true
+ $('scanMsg').textContent='Salvo. '+p.desc+'. Desligue o USB. Para testar saídas com LEDs, recoloque o jumper '+armName()+'–GND. Para entradas, deixe aberto. Religue e abra Pinos.'
+ $('scanMsg').scrollIntoView({block:'nearest'})
+ }catch{$('scanMsg').textContent='Conexão perdida. Confira a placa antes de repetir.'}
+ finally{$('usePCF').disabled=$('scanBtn').disabled=false}
+}
+$('scanBtn').onclick=async()=>{
+ tick()
+ const btn=$('scanBtn'),msg=$('scanMsg'),report=$('scanReport')
+ btn.disabled=true;btn.lastChild.textContent='Lendo…';$('choices').hidden=true
+ $('scanCards').replaceChildren();found=[];plans=[];msg.textContent='';report.textContent='Consultando 16 endereços…'
+ try{
+ const r=await fetch('/ler-pcf',{method:'POST',headers:{'X-DMK':token},cache:'no-store'})
+ if(!r.ok){
+ report.textContent='Leitura interrompida'
+ msg.textContent=r.status===409?'Desligue as saídas em Geral, retire o jumper '+armName()+'–GND e toque em Ler PCF novamente.':r.status===503?'SDA ou SCL em nível baixo. Confira os fios, os resistores de pull-up e o jumper.':'Entre novamente e tente outra vez.'
+ return
+ }
+ found=await r.json()
+ if(!found.length){report.textContent='Nenhum endereço respondeu';msg.textContent='Confira 3V3, GND, SDA e SCL. Desligue a placa antes de mexer nos fios. Teste um módulo por vez.';return}
+ report.textContent=found.length===1?'1 endereço respondeu':found.length+' endereços responderam'
+ for(const [a,v] of found){
+ const card=document.createElement('div')
+ const label=reserved(a)?'Reservado para LCD':hwMode>0&&hwMode<6&&a>=baseAddr&&a<baseAddr+(hwMode===5?4:1)?'Saída · grupo '+(hwMode===5?a-baseAddr+1:hwMode):a===portA?'Entrada A':a===portB?'Entrada B':'Sem função atribuída'
+ card.innerHTML='<strong>'+hex(a)+'</strong>'+(a<40?'PCF8574':'PCF8574A')+' provável<small>'+label+' · A2 A1 A0 = '+(a&7).toString(2).padStart(3,'0').split('').join(' ')+'</small><div class=pinLevels>'+Array.from({length:8},(_,i)=>'<span>P'+i+'<b>'+((v>>i)&1)+'</b></span>').join('')+'</div><small>0 baixo · 1 alto · leitura deste instante</small>'
+ $('scanCards').append(card)
+ }
+ showPlans()
+ }catch{report.textContent='Não foi possível consultar o ESP';msg.textContent='Confira a conexão Wi-Fi e a versão do firmware.'}
+ finally{btn.disabled=false;btn.lastChild.textContent='Ler PCF'}
+}
+
+let hwMode=-1,baseAddr=32,portA=0,portB=0,lastA=-1,lastB=-1,prevBlink=0,lastBoth=-2000,lastLeft=-2000,lastRight=-2000
+function hex(n){return '0x'+n.toString(16).toUpperCase()}
+for(const id of ['base','portA','portB']){
+ if(id!=='base')$(id).add(new Option('Sem módulo','0'))
+ for(const start of [32,56])for(let i=0;i<8;i++)$(id).add(new Option(hex(start+i),start+i))
+}
+$('driver').onchange=()=>{const m=+$('driver').value;$('i2c').hidden=m===0;$('baseLabel').hidden=m===6}
+$('setHW').onclick=async()=>{
+ const m=+$('driver').value,a=+$('base').value,b=m?+$('portA').value:0,c=m?+$('portB').value:0
+ const data=[b,c].filter(Boolean)
+ if(m&&m!==6)for(let i=0;i<(m===5?4:1);i++)data.push(a+i)
+ const msg=$('hwInfo')
+ if(data.some(reserved)||(!m&&(altBus||lcds.some(Boolean)))){msg.textContent='Esse endereço ou modo está reservado para LCD.';return}
+ if(!data.length&&m===6){msg.textContent='Selecione a entrada A ou B.';return}
+ if(new Set(data).size!==data.length||(m===5&&(a&7)>4)){msg.textContent='Use endereços diferentes e válidos para cada módulo.';return}
+ $('setHW').disabled=true
+ try{
+ const r=await fetch('/expansor',{method:'POST',headers:{'X-DMK':token},body:new URLSearchParams({m,a,b,c})})
+ msg.textContent=r.ok?'Salvo. Desligue o USB, confira as ligações e religue.':r.status===409?'Retire o jumper de habilitação e aguarde.':'Confira os endereços dos módulos.'
+ }catch{msg.textContent='Sem comunicação com a placa.'}finally{$('setHW').disabled=false}
+}
+function loadHW(d){
+ const m=d.m||0,a=d.a||32,b=d.b||0,c=d.c||0
+ if(hwMode===m&&baseAddr===a&&portA===b&&portB===c)return
+ hwMode=m;scanGuide();baseAddr=a;portA=b;portB=c
+ $('driver').value=m;$('base').value=a;$('portA').value=b;$('portB').value=c;$('driver').onchange()
+ mapBoard()
+}
+const pair=(v,i,on,off)=>v<0?'Sem leitura':['Indefinido',on,off,'Conflito'][(v>>i)&3]
+function readBack(d){
+ const a=portA?d.r:-1,b=portB?d.j:-1,now=performance.now()
+ const values=[]
+ function item(k,v){values.push('<article><span>'+k+'</span><b>'+v+'</b></article>')}
+ if(portA){
+ if(a<0)item('Entrada A','Sem resposta')
+ else{
+ const blink=a&3
+ if(blink===3)lastBoth=now
+ if(blink===1)lastLeft=now
+ if(blink===2)lastRight=now
+ item('Setas',now-lastBoth<750?'Ambas · alerta':now-lastLeft<750?'Esquerda':now-lastRight<750?'Direita':'Sem pulso')
+ item('Limpador dianteiro',a&4?'Ligado':'Desligado')
+ item('Limpador traseiro',a&8?'Ligado':'Desligado')
+ const doors=pair(a,4,'Travadas','Destravadas'),trunk=pair(a,6,'Travado','Destravado')
+ item('Portas',doors);item('Porta-malas',trunk)
+ if((a&48)===16||(a&48)===32)locked=!!(a&16)
+ if((a&192)===64||(a&192)===128)boot=!!(a&64)
+ if(lastA>=0&&((a^lastA)&240))toast((a^lastA)&48?'Portas · '+doors:'Mala · '+trunk,'Retorno da entrada A')
+ }
+ }
+ if(portB){
+ if(b<0)item('Entrada B','Sem resposta')
+ else for(let i=0;i<4;i++){
+ const status=pair(b,2*i,'Fechado','Aberto')
+ item(names[i],status)
+ if(!moving[i]&&(status==='Fechado'||status==='Aberto'))drawGlass[i](status==='Fechado'?100:0)
+ if(lastB>=0&&((b^lastB)&(3<<(2*i))))toast(names[i]+' · '+status,'Retorno da entrada B')
+ }
+ }
+ const content=values.length?'<h3>Retorno dos sensores</h3>'+values.join(''):''
+ if($('returns').innerHTML!==content)$('returns').innerHTML=content
+ lastA=a;lastB=b
+}
+function paintInputs(){
+ if(lastA<0)return
+ const b=lastA&3
+ for(const [id,on] of Object.entries({left:b===1,right:b===2,alarm:b===3,wipe:lastA&4,back:lastA&8})){
+ panel.classList.toggle(id,!!on);keys[id].classList.toggle('on',!!on)
+ }
+ panel.classList.toggle('flash',!!b)
+}
+
+function mapBoard(){
+ $('rows').replaceChildren();lines=[]
+ const esp=chip==='32'
+ const board=esp?['Velocidade|GPIO34','RPM|GPIO35','LED de posição|GPIO25','Habilitar com GND|GPIO27','Dados → CI1 14|GPIO23','Clock → 11|GPIO18','Latch → 12|GPIO21','/OE → 13|GPIO22']:['Velocidade|D1 · GPIO5','RPM|D2 · GPIO4','LED de posição|D4 · GPIO2','Habilitar com GND|D5 · GPIO14','Dados → CI1 14|D7 · GPIO13','Clock → 11|D8 · GPIO15','Latch → 12|D6 · GPIO12','/OE → 13|D0 · GPIO16','Livre · boot|D3 · GPIO0']
+ if(altBus){board[0]='Velocidade|D6 · GPIO12';board[1]='RPM|D7 · GPIO13'}
+ if(altBus||hwMode>0||lcds.some(Boolean))board.splice(4,board.length-4,'SDA|'+(esp?'GPIO23':altBus?'D2 · GPIO4':'D7 · GPIO13'),'SCL|'+(esp?'GPIO21':altBus?'D1 · GPIO5':'D6 · GPIO12'))
+ $('how').hidden=altBus||hwMode>0||lcds.some(Boolean)
+ board.push('Bateria · ADC|'+(esp?'GPIO36':'A0'))
+ function group(title,list){
+ const h=document.createElement('h3');h.textContent=title;$('rows').append(h)
+ list.forEach(([label,pin,i])=>{const a=document.createElement('article');a.innerHTML='<span>'+label+'</span><b>'+pin+'</b>';$('rows').append(a);lines.push([a,i])})
+ }
+ group(esp?'ESP32 · WROOM-32':'NodeMCU · ESP8266',board.map((v,i)=>[...v.split('|'),i===2?2:i===3?-2:-1]))
+ const fn=['Farol baixo','Farol alto','Posição','Milha','Seta esquerda','Seta direita','Buzina','Freio',...names.flatMap(n=>['Vidro '+n+' ↑','Vidro '+n+' ↓']),'Travar portas','Destravar portas','Travar mala','Destravar mala','Limpador lento','Limpador rápido','Ignição','Partida','Limpador traseiro']
+ if(portA)group('Entrada A · '+hex(portA),['Seta esquerda','Seta direita','Limpador dianteiro','Limpador traseiro','Portas travadas','Portas destravadas','Mala travada','Mala destravada'].map((n,i)=>[n,'P'+i,32+i]))
+ if(portB)group('Entrada B · '+hex(portB),names.flatMap(n=>[n+' fechado',n+' aberto']).map((n,i)=>[n,'P'+i,40+i]))
+ if(hwMode>0&&hwMode<6)group('Saídas PCF · LED ativo em 0',fn.map((n,i)=>[n,hex(baseAddr+(hwMode===5?i>>3:0))+' · P'+(i%8),i]).filter(row=>hwMode===5||(row[2]>>3)===hwMode-1))
+ else if(!altBus&&hwMode<=0&&!lcds.some(Boolean))group('74HC595 · saídas para LEDs',fn.map((v,i)=>[v,'CI'+(1+(i>>3))+' · Q'+'ABCDEFGH'[i%8]+' · pino '+(i%8||15),i]))
+ if(lcds.some(Boolean))group('Visores LCD',lcds.map((v,i)=>['LCD '+(i+1)+' · '+fmtLcd(v),hex(v&63),-1]).filter((_,i)=>lcds[i]))
+ $('findPin').oninput=()=>{for(const [a] of lines)a.style.display=a.textContent.toLowerCase().includes($('findPin').value.toLowerCase())?'flex':'none'}
+}
+$('mapQuick').onclick=$('mapBtn').onclick=()=>{tick();scanGuide();$('pins').showModal();$('pins').scrollTop=0}
+$('closePins').onclick=()=>$('pins').close()
+function soundFx(kind){
+ if(!ctx||muted)return
+ const rate=ctx.sampleRate,len=kind==='start'?1.22:kind==='horn'?.61:.075,buf=ctx.createBuffer(1,Math.ceil(rate*len),rate),a=buf.getChannelData(0)
+ const vol=kind==='horn'?profile[5]/100:kind==='start'?profile[4]/100:.36
+ let phase=0,smooth=0
+ for(let i=0;i<a.length;i++){
+ const t=i/rate,tau=2*Math.PI,n=Math.random()*2-1; smooth+=.19*(n-smooth)
+ let y=0
+ if(kind==='horn'){
+ for(const f of [405,507]){
+ const p=tau*f*(t+.00045*Math.exp(-t*100))+.013*Math.sin(65*t)
+ y+=Math.sin(p)+.58*Math.sin(2*p)+.36*Math.sin(3*p)+.23*Math.sin(4*p)+.19*Math.sin(6*p)
+ }
+ y=.63*Math.tanh(.62*y)*Math.min(1,(len-t)*23)
+ }else if(kind==='start'){
+ const beat=.5+.5*Math.sin(tau*(5*t+1.7*t*t)),fire=Math.max(0,Math.min(1,(t-.73)*7))
+ phase+=tau*(94+50*t+23*beat)/rate
+ y=(1-fire)*((.15+.22*beat)*Math.sin(phase)+.13*Math.sin(phase*4)+smooth*(.55+beat)) +fire*(.5*Math.sin(tau*(97*t-21*t*t))+.42*smooth)
+ y*=Math.min(1,(len-t)*4)
+ }else{
+ const f=kind==='on'?1480:1020
+ y=(Math.sin(tau*f*t)+.58*Math.sin(tau*f*1.84*t)+1.6*smooth)*Math.exp(-t*92)
+ }
+ a[i]=vol*y*Math.min(1,t*1100)
+ }
+ const src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);src.start()
+}
+
+function tick(){audio();tone(780,.085,.09)}
+const moving=[0,0,0,0],since=[0,0,0,0]
+function stopGlass(i){moving[i]=0;mask&=~(3<<(8+2*i))}
+function startGlass(i,up){
+ if(!ready||hwMode>0&&![2,5].includes(hwMode))return
+ stopGlass(i);moving[i]=up?1:-1;since[i]=performance.now()
+ mask|=1<<(8+2*i+(up?0:1))
+}
+function allGlass(up){for(let i=0;i<Number(profile[3]);i++)startGlass(i,up)}
+function reset(){cancelAsk();clearTimeout(longTimer);acks=[];mask=0;moving.fill(0);running=false;if(gain)gain.gain.value=0}
+document.addEventListener('pointerdown',audio,{passive:true})
+let prev=performance.now()
+setInterval(()=>{
+ const now=performance.now(),dt=now-prev;prev=now
+ if(!live)return
+ moving.forEach((dir,i)=>{
+ if(!dir)return
+ const level=Math.max(0,Math.min(100,levels[i]+dir*dt/25))
+ drawGlass[i](level)
+ if(now-since[i]>2700||((level===0||level===100)&&now-since[i]>360))stopGlass(i)
+ })
+ if(gain){motor.frequency.setTargetAtTime(Math.min(320,Math.max(30,lastRPM/30+12)),ctx.currentTime,.08);gain.gain.setTargetAtTime(running&&!muted&&!document.hidden?Number(profile[4])*.001*Math.min(1.45,.8+lastRPM/6000):0,ctx.currentTime,.04)}
+
+},30)
+let mask=0,ready=false,live=false,busy=false,locked=false,boot=false,tip=0
+let pending=null,expiry,acks=[],lastFrame=0
+function toast(title,detail='DMK Altos',warn=false){
+ const el=$('toast')
+ $('feedback').textContent=title;$('detail').textContent=detail
+ el.classList.toggle('warning',warn);$('symbol').textContent=warn?'!':'✓'
+ el.hidden=false;el.getAnimations?.().forEach(a=>a.cancel())
+ el.animate?.([{opacity:0,transform:'translate(-50%,-18px) scale(.96)'},{opacity:1,transform:'translate(-50%,0)'}],{duration:240,easing:'ease-out'})
+ clearTimeout(noticeTimer)
+ noticeTimer=setTimeout(()=>{el.hidden=true},warn?3300:2150)
+}
+function cancelAsk(){
+ clearTimeout(expiry);pending=null
+ if($('ask').open)$('ask').close()
+}
+function ask(id,group){
+ const unlock=locked
+ const [title,info,verb]={
+ lock:unlock?(group?['Destravar e baixar os vidros?','O comando vai destravar as portas e baixar todos os vidros.','Destravar']:['Destravar as portas?','Os vidros vão permanecer na posição atual.','Destravar']):['Travar as portas?','Todos os vidros também vão subir. Confira se estão livres.','Travar'],
+ trunk:boot?['Destravar o porta-malas?','A trava do porta-malas receberá um pulso de liberação.','Destravar']:['Travar o porta-malas?','A placa enviará um pulso para a trava do porta-malas.','Travar'],
+ power:mask&bits.power?['Desligar a ignição?','Isso interrompe também o comando de partida.','Desligar']:['Ligar a ignição?','A partida continuará desligada até você confirmar o comando de partida.','Ligar'],
+ start:['Dar partida?','A placa enviará um pulso de até 0,8 segundo com freio e ignição ativos.','Dar partida']
+ }[id]
+ $('toast').hidden=true
+ $('askIcon').replaceChildren(keys[id].querySelector('svg').cloneNode(true))
+ if((id==='lock'&&locked)||(id==='trunk'&&boot))$('askIcon').querySelector('path').setAttribute('d','M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7M12 14V17')
+ if(id==='lock'&&hwMode===3&&!unlock){$('askText').textContent='A trava receberá um pulso. Não há saídas de vidros neste grupo.'}
+ $('askCar').textContent=profile[0]+(profile[1]?' · '+profile[1]:'')
+ $('askTitle').textContent=title;$('askText').textContent=info;
+ if(id==='lock'||id==='trunk'){
+ const m=models[activeSlot],[d,g,n]=m.events[eventIndex(id)]
+ $('askText').textContent=(id==='lock'&&hwMode===3?'Somente as travas estão neste grupo.':id==='trunk'?'Comando do porta-malas.':info)+' '+m.name+' · '+n+' × '+d+' ms'+(n>1?' · pausa de '+g+' ms':'')
+ }
+ $('approve').textContent=verb
+ pending={id,group,locked,boot,power:mask&bits.power}
+ $('ask').showModal();$('reject').focus()
+ expiry=setTimeout(()=>{cancelAsk();toast('Tempo de confirmação esgotado','Nenhum comando enviado',true)},15000)
+}
+$('reject').onclick=()=>{cancelAsk();tick();toast('Ação cancelada','Nenhum comando enviado')}
+$('ask').oncancel=e=>{e.preventDefault();$('reject').click()}
+$('approve').onclick=()=>{
+ const p=pending;cancelAsk()
+ if(!p||!live||!ready||(portA&&(p.id==='lock'||p.id==='trunk')&&(lastA<0||[0,3].includes((lastA>>(p.id==='lock'?4:6))&3)))||document.hidden||performance.now()-lastFrame>800||p.locked!==locked||p.boot!==boot||p.power!==(mask&bits.power)){
+ toast('Ação interrompida','Verifique a conexão e tente de novo',true);return
+ }
+ execute(p.id,p.group)
+}
+function feedback(id,title,filter=bits[id]){
+ const item={filter,expected:mask&filter,title}
+ acks=acks.filter(x=>x.filter!==filter);acks.push(item)
+ setTimeout(()=>{if(acks.includes(item)){acks=acks.filter(x=>x!==item);toast('Sem confirmação da placa',title,true)}},1900)
+}
+function act(id,group=false){
+ if(!live||pending)return
+ if(portA&&(id==='lock'||id==='trunk')&&(lastA<0||[0,3].includes((lastA>>(id==='lock'?4:6))&3))){toast('Retorno indefinido','Confira os dois contatos da trava.',true);return}
+ if(hwMode>=1&&hwMode<=4&&!(bits[id]&(255<<((hwMode-1)*8)))&&!(hwMode===3&&id==='brake')){toast('Saída fora deste grupo','Escolha outro grupo em Pinos.',true);return}
+ if(!ready){toast('Saídas desabilitadas',chip==='32'?'Habilite GPIO27 com GND':'Habilite D5 com GND',true);return}
+ if(id==='start'&&inhibit)return
+ if(id==='start'&&(!(mask&128)||!(mask&bits.power))){toast('Partida bloqueada','Ative o freio e a ignição primeiro.',true);return}
+ if(['lock','trunk','start','power'].includes(id)){
+ if(id!=='power'&&(mask&bits[id]))return
+ tick();ask(id,group);return
+ }
+ execute(id,group)
+}
+function execute(id,group=false){
+ if((id==='start'&&inhibit)||(id==='power'&&running&&!(mask&bits.power)))return
+ if(!['horn','start','left','right','alarm'].includes(id))tick();else audio();let v=bits[id],old=mask&v
+ if(id==='lock'||id==='trunk'||id==='horn'||id==='start'){
+ if(old)return
+ const seq=eventIndex(id);let val=id==='lock'?((locked=!locked)?65536:131072):id==='trunk'?((boot=!boot)?262144:524288):v
+ if(id==='lock'){if(locked)allGlass(true);else if(group)allGlass(false)}
+ if(id==='horn')soundFx('horn')
+
+ mask|=val
+ feedback(id,id==='lock'&&hwMode===3?(locked?'Travar portas':'Destravar portas'):id==='lock'?(locked?'Travar portas e subir vidros':group?'Destravar e baixar vidros':'Destravar portas'):id==='trunk'?(boot?'Travar porta-malas':'Destravar porta-malas'):id==='start'?'Pulso de partida':'Buzina')
+ setTimeout(()=>mask&=~val,id==='horn'?750:id==='start'?850:pulseLength(seq));return
+ }
+ if(id==='wipe'){mask=(mask&~v)|(old===0?1048576:old===1048576?2097152:0);feedback(id,'Limpador · '+(mask&v?old?'rápido':'lento':'desligado'));return}
+ if(v&48){if(v!==48&&(mask&48)===48){toast('Pisca-alerta ativo','Desative o alerta para usar uma seta.',true);return}mask&=~48}
+ if(v&3)mask&=~3
+ mask=old===v?mask&~v:mask|v
+ feedback(id,keys[id].lastChild.textContent+' · '+((mask&v)===v?'ligado':'desligado'))
+
+ if(!(mask&128)||!(mask&bits.power))mask&=~bits.start
+}
+function render(q){
+ for(const [id,v] of Object.entries(bits)){
+ const on=id==='lock'?locked:id==='trunk'?boot:id==='alarm'?(q&48)===48:!!(q&v)
+ keys[id].classList.toggle('on',on);panel.classList.toggle(id,on)
+ }
+ panel.classList.toggle('flash',!!(q&48));panel.classList.toggle('fast',!!(q&2097152))
+ for(const [b,n] of win)b.classList.toggle('on',!!(q&(1<<n)))
+ keys.lock.lastChild.textContent=locked?'Destravar':'Travar'
+ keys.trunk.lastChild.textContent=boot?'Destravar mala':'Travar mala'
+ keys.wipe.lastChild.textContent=q&2097152?'Rápido':q&1048576?'Lento':'Dianteiro'
+ $('tag').textContent=physical?'Saídas ativas':'Somente leitura'
+}
+let longTimer,skipLock=false
+keys.lock.onpointerdown=e=>{clearTimeout(longTimer);skipLock=false;keys.lock.setPointerCapture(e.pointerId);if(locked&&hwMode!==3)longTimer=setTimeout(()=>{if(!ready||!locked||mask&bits.lock)return;skipLock=true;act('lock',true)},550)}
+keys.lock.onpointerup=keys.lock.onpointercancel=keys.lock.onlostpointercapture=()=>clearTimeout(longTimer)
+keys.lock.oncontextmenu=e=>e.preventDefault()
+keys.lock.onclick=()=>{if(!skipLock)act('lock');skipLock=false}
+$('off').onclick=()=>{reset();tick();feedback('off','Desligar todas as saídas',33554431);poll()}
+$('sound').onclick=()=>{muted=!muted;$('sound').classList.toggle('muted',muted);tick();toast(muted?'Som desligado':'Som ligado')}
+const fields=['model','plate','kind','count','engineVol','hornVol','look']
+function apply(){
+ $('vehicle').textContent=profile[0];$('reg').textContent=(profile[1]||'DMK ALTOS')+' · '+profile[3]+'P'
+ document.documentElement.classList.toggle('light',profile[6]==='light')
+ panel.className=''
+ if(['sedan','hatch','suv','cab','double','truck'].includes(profile[2]))panel.classList.add(profile[2])
+ panel.classList.toggle('pickup',['double','truck','cab'].includes(profile[2]))
+ panel.classList.toggle('two',profile[3]==='2')
+}
+function closeSession(message){
+ $('toast').hidden=true;$('batCfg').close();$('pulses').close();
+ live=ready=false;token='';locked=boot=false;reset();$('pins').close();updateDots();render(0);$('cfg').close();$('hint').textContent=message;$('pin').value='';updateDots();$('auth').showModal()
+}
+$('auth').oncancel=e=>e.preventDefault()
+$('auth').showModal()
+async function loginNow(resume){
+ if(!resume&&$('pin').value.length!==4){$('hint').textContent='Complete o PIN';return}
+ $('conn').disabled=true
+ try{
+ const r=await fetch(resume?'/retomar':'/sessao',{method:'POST',headers:{'X-DMK':resume?saved():'portal'},body:resume?'':new URLSearchParams({pin:$('pin').value})})
+ if(!r.ok){if(r.status===403)storeSession('');$('hint').textContent=r.status===429?'Aguarde um minuto.':resume?'Digite seu PIN para entrar':'PIN incorreto. Tente novamente.';return}
+ profile=(await r.text()).split('|');token=profile.shift();chip=profile.shift()
+ parseModels(profile.splice(7));if(profile.length!==7)throw Error()
+ storeSession(token);apply();mapBoard();$('auth').close();live=true;poll()
+ }catch{$('hint').textContent='Conecte à rede DMK Altos.'}finally{$('pin').value='';updateDots();$('conn').disabled=false}
+}
+$('login').onsubmit=e=>{e.preventDefault();loginNow(false)}
+if(saved())loginNow(true)
+$('wifi').onclick=()=>{tick();fields.forEach((k,i)=>$(k).value=profile[i]);$('result').textContent='';$('current').value=$('next').value='';selectStyle();$('cfg').showModal();$('cfg').scrollTop=0}
+$('kind').onchange=()=>$('count').value=$('kind').value==='cab'?'2':'4'
+$('cancel').onclick=()=>$('cfg').close()
+$('exit').onclick=async()=>{
+ reset();live=false;storeSession('')
+ try{const r=await fetch('/sair',{method:'POST',headers:{'X-DMK':token}});closeSession(r.ok?'Sessão encerrada':'Sessão local encerrada')}catch{closeSession('Saída local. Verifique a placa.')}
+}
+$('change').onsubmit=async e=>{
+ e.preventDefault();tick()
+ const data=fields.map(k=>$(k).value.trim().replaceAll('|',''))
+ data[1]=data[1].toUpperCase()
+ if(!data[0]){$('result').textContent='Informe o modelo.';return}
+ const novo=$('next').value,atual=$('current').value
+ if((novo||atual)&&(!/^\d{4}$/.test(novo)||!/^\d{4}$/.test(atual))){$('result').textContent='Informe os dois PINs com 4 dígitos.';return}
+ $('save').disabled=true
+ try{
+ const r=await fetch('/perfil',{method:'POST',headers:{'X-DMK':token},body:new URLSearchParams({dados:data.join('|'),atual,novo})})
+ if(!r.ok){$('result').textContent=r.status===400?'Confira o PIN atual e os dados.':'Erro ao salvar na placa.';return}
+ reset();profile=data;apply();$('cfg').close();if(novo)storeSession('');if(novo)closeSession('Entre com o novo PIN.');else toast('Veículo salvo')
+ }catch{$('result').textContent='Verifique a conexão.'}finally{$('save').disabled=false}
+}
+async function poll(){
+ if(!live||busy)return
+ busy=true
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),1300)
+ try{
+ const outgoing=acks.find(a=>(mask&a.filter)===a.expected)
+ let r=await fetch('/io',{method:'POST',headers:{'X-DMK':token},body:String(physical?mask:0),signal:ctrl.signal})
+ if(!r.ok){if(r.status===403)storeSession('');throw Error()}
+ const d=await r.json()
+ lastFrame=performance.now()
+ if(live&&physical&&!d.armado)toast('Saídas desabilitadas','Comandos interrompidos pela placa.',true)
+ if(live&&d.armado&&outgoing&&acks.includes(outgoing)&&((d.aceitos&outgoing.filter)===outgoing.expected)){
+ if(outgoing.filter===bits.start)soundFx('start')
+ acks=acks.filter(a=>a!==outgoing);toast(outgoing.title,'Comando aceito pelo ESP'+chip)
+ }
+ if(!live)return;loadHW(d);lcdState(d);if(physical!==d.armado){reset();locked=boot=false}readBack(d);
+ physical=d.armado;ready=physical;telemetry(d)
+ const fault=d.erro||(portA&&lastA<0)||(portB&&lastB<0)
+ const status=d.pendente?'Religue a placa':fault?'Verifique o I²C':!hwMode&&(altBus||lcds.some(Boolean))?'Telemetria':hwMode===6?'Entradas digitais':physical?'Conectado':chip==='32'?'GPIO27 aberto':'D5 aberto'
+ $('chipLogo').classList.toggle('warn',!!fault||!!d.pendente)
+ $('st').innerHTML='ESP'+chip+'<small>'+(hwMode?'PCF':altBus||lcds.some(Boolean)?'LCD':'595')+' · '+status+'</small>'
+ $('speedValue').textContent=Math.round(d.kmh);$('giro').textContent=d.rpm
+ const q=d.saidas,signal=lastA>=0?!!(lastA&3):!!(q&48)
+ if(signal!==previousSignal&&(lastA>=0||mask&48))soundFx(signal?'on':'off')
+ previousSignal=signal
+ $('mode').textContent='ESP'+chip+' · '+(physical?'Saídas ativas':'Leitura')
+ for(const [a,i] of lines)a.classList.toggle('lit',i===-2?physical:i>=40?lastB>=0&&!!(lastB&(1<<(i-40))):i>=32?lastA>=0&&!!(lastA&(1<<(i-32))):i>=0&&!!(q&(1<<i)))
+ render(q);paintInputs();if(running)$('tag').textContent='Motor · RPM ativo';else if(inhibit)$('tag').textContent='Partida bloqueada'
+ }catch(e){if(live)closeSession('Conexão perdida. Reabra o painel.')}
+ finally{clearTimeout(timer);busy=false}
+}
+setInterval(poll,150)
+document.onvisibilitychange=()=>{if(document.hidden){reset();poll()}}
+window.onpagehide=()=>{reset();live=false}
+window.onpageshow=e=>{if(e.persisted)location.reload()}
+</script>
+<script>
+// Roda DEPOIS do painel: tela de entrada, digital e o que nao vale pela internet.
+(()=>{
+ 'use strict';
+ const chave='altos.acesso';
+ const ler=()=>{try{return JSON.parse(localStorage.getItem(chave))||{}}catch{return{}}};
+ const gravar=v=>localStorage.setItem(chave,JSON.stringify(v));
+ const bytes=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+ const deBytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+
+ // ---- tela de entrada (dentro do dialogo que o painel ja abre) ----
+ $('login').hidden=true;
+ $('auth').insertAdjacentHTML('beforeend',`
+ <form id="entrada">
+  <img src="logo.svg" alt="DMK Autos">
+  <div class="kicker">Central automotiva</div>
+  <button type="button" id="digital" hidden>
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 11v3a8 8 0 0 1-1 4M8.5 20a10 10 0 0 0 .5-6v-3a3 3 0 0 1 6 0v3q0 4-1.5 7M5.5 17q.5-2 .5-4v-2a6 6 0 0 1 12 0v4M3.5 13v-2a8.5 8.5 0 0 1 15-5.5M20.5 11v3"/></svg>
+   <span>Desbloquear com a digital</span>
+  </button>
+  <div id="campos">
+   <label>Senha<input id="senha" type="password" autocomplete="current-password" required></label>
+   <label class="marca" id="opDigital"><input id="usarDigital" type="checkbox"> Abrir com a digital neste celular</label>
+   <details><summary>Servidor</summary>
+    <label>Endereço<input id="host" autocapitalize="none" value="n71fa022.aka.us-east-1.emqxsl.com" required></label>
+    <label>Porta<input id="porta" inputmode="numeric" value="8084" required></label>
+    <label>Nome da placa<input id="nome" autocapitalize="none" value="altos" required></label>
+    <label>Usuário<input id="usuario" autocapitalize="none" autocomplete="username" value="altos" required></label>
+   </details>
+   <button class="principal">Entrar</button>
+  </div>
+  <button type="button" id="comSenha" hidden>Usar a senha</button>
+  <p id="situacao" role="status"></p>
+ </form>`);
+ const campos=['host','porta','nome','usuario','senha'];
+ const dizer=t=>$('situacao').textContent=t;
+ const guardado=ler();
+ campos.forEach(c=>{if(guardado[c])$(c).value=guardado[c]});
+
+ const temDigital=async()=>!!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(()=>false));
+ function modo(digital){
+  $('digital').hidden=$('comSenha').hidden=!digital;
+  $('campos').hidden=digital;
+ }
+ temDigital().then(tem=>{
+  $('opDigital').hidden=!tem;
+  modo(tem&&!!guardado.cred);
+ });
+
+ async function criarDigital(){
+  const c=await navigator.credentials.create({publicKey:{
+   challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'DMK Altos'},
+   user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'dmk-altos',displayName:'DMK Altos'},
+   pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+   authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:60000}});
+  return bytes(c.rawId);
+ }
+ $('digital').onclick=async()=>{
+  const d=ler();
+  try{
+   await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),
+    allowCredentials:[{type:'public-key',id:deBytes(d.cred)}],userVerification:'required',timeout:60000}});
+  }catch{return dizer('Digital não confirmada')}
+  Nuvem.entrar(d);
+ };
+ $('comSenha').onclick=()=>{localStorage.removeItem(chave);$('senha').value='';modo(false)};
+ $('entrada').onsubmit=async e=>{
+  e.preventDefault();audio();
+  const conf=Object.fromEntries(campos.map(c=>[c,$(c).value.trim()]));
+  let cred='';
+  if($('usarDigital').checked){
+   try{cred=await criarDigital()}catch{dizer('Digital não cadastrada; entrando com a senha')}
+  }
+  // a senha so fica no aparelho quando a digital foi cadastrada
+  gravar(cred?{...conf,cred}:{...conf,senha:''});
+  Nuvem.entrar(conf);
+ };
+
+ // ---- ligacao com o painel ----
+ let abrindo=false,desde=0,localAvisado=false;
+ Nuvem.avisos.status=dizer;
+ Nuvem.avisos.erro=m=>{dizer(m);modo(false);if(live)closeSession(m)};
+ Nuvem.avisos.pronto=async()=>{
+  if(Nuvem.estado.local&&!localAvisado)toast('Painel local em uso','Feche o painel no Wi-Fi da placa.',true);
+  localAvisado=!!Nuvem.estado.local;
+  if(live||abrindo)return;
+  desde=desde||Date.now();
+  if(!Nuvem.temInfo&&Date.now()-desde<1500)return; // espera o nome do carro chegar
+  abrindo=true;
+  try{await loginNow(true);if(live){dizer('');desde=0}}finally{abrindo=false}
+ };
+ $('exit').addEventListener('click',()=>{localStorage.removeItem(chave);$('senha').value='';modo(false);dizer('Sessão encerrada')});
+
+ // ignicao e partida: so pelo Wi-Fi da placa
+ const original=act;
+ act=(id,grupo)=>{
+  if(id==='power'||id==='start')return toast('Só pelo Wi-Fi da placa','Ignição e partida não funcionam pela internet.',true);
+  original(id,grupo);
+ };
+ keys.power.classList.add('fora');keys.start.classList.add('fora');
+ // ajustes que mexem na montagem tambem ficam no painel local
+ $('current').closest('.duo').hidden=true;
+ $('current').closest('.duo').previousElementSibling.hidden=true;
+ $('auth').oncancel=e=>e.preventDefault();
+
+ // voltou depois de um minuto fora: pede a digital de novo
+ let saiu=0;
+ document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)saiu=Date.now();
+  else if(saiu&&ler().cred&&Date.now()-saiu>60000)location.reload();
+ });
+ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
+})();
+</script>
