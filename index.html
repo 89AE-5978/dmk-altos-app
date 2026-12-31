@@ -408,6 +408,13 @@ nav button.fora{opacity:.35}
 #openPulse,#displayCfg,#reader,#hw,#how{display:none!important}
 #battery{pointer-events:none}
 #entrada .marca input{flex:none;width:18px;height:18px;margin:0;padding:0;accent-color:#0b8f7a}
+/* celular: sem os efeitos que pesam para desenhar */
+section svg,section svg *,.on svg{filter:none!important}
+dialog::backdrop{backdrop-filter:none!important}
+#chipLogo:after{animation:none!important}
+/* sem barra lateral: a tela continua rolando com o dedo ou a roda do mouse */
+html,body,main,dialog{scrollbar-width:none}
+::-webkit-scrollbar{width:0;height:0}
 </style>
 <script>
 // Roda ANTES do painel: troca as chamadas HTTP da placa por MQTT. O painel nao sabe a diferenca.
@@ -459,8 +466,8 @@ const Nuvem=(()=>{
    if(c[1])return desistir(c[1]===4||c[1]===5?'Usuário ou senha recusados':'O servidor recusou a conexão');
    ws.send(pacote(0x82,[0,1,...campo(`dmk/${conf.nome}/estado`),0,...campo(`dmk/${conf.nome}/info`),0]));
    clearInterval(ping);ping=setInterval(()=>ws.send(new Uint8Array([0xC0,0])),20000);
-   const chamar=()=>{if(!document.hidden)publicar('vivo','1')};
-   clearInterval(vivo);vivo=setInterval(chamar,3000);setTimeout(chamar,200);
+   const chamar=oque=>{if(!document.hidden)publicar('vivo',oque)};
+   clearInterval(vivo);vivo=setInterval(()=>chamar('1'),3000);setTimeout(()=>chamar('?'),200);
    avisos.status('Procurando o carro…');
   }else if(tipo>>4===3){
    const n=c[0]<<8|c[1],assunto=dec.decode(c.subarray(2,2+n)),dado=dec.decode(c.subarray(2+n));
@@ -482,12 +489,17 @@ const Nuvem=(()=>{
   enviada=mascara;enviadaEm=agora;
   publicar('cmd',`${estado.sid},${app},${++seq},${estado.t},${mascara}`);
  }
- const fresco=()=>estado&&Date.now()-visto<(document.hidden?60000:3500);
+ const fresco=()=>estado&&Date.now()-visto<(document.hidden?60000:10000);
  const perfilAtual=()=>{
   const salvo=localStorage.getItem('altos.perfil')||info?.dados||PADRAO;
   return salvo.split('|').length===7?salvo:PADRAO;
  };
 
+ // A placa pisca a cada 420 ms e a internet so traz uma amostra a cada 500 ms: o pisca e desenhado aqui.
+ const comPisca=d=>{
+  const setas=d.armado?d.aceitos&48:0;
+  return {...d,saidas:((d.saidas&~48)|(Math.floor(Date.now()/420)%2?0:setas))>>>0};
+ };
  const resposta=(corpo,status=200)=>new Response(corpo,{status});
  window.fetch=async(rota,op={})=>{
   if(rota==='/retomar'||rota==='/sessao'){
@@ -497,7 +509,7 @@ const Nuvem=(()=>{
   if(rota==='/io'){
    if(!fresco())throw new Error('sem placa');
    comando(Number(op.body)||0);
-   return resposta(JSON.stringify(estado));
+   return resposta(JSON.stringify(comPisca(estado)));
   }
   if(rota==='/perfil'){
    const p=new URLSearchParams(op.body);
@@ -1319,6 +1331,51 @@ window.onpageshow=e=>{if(e.persisted)location.reload()}
   if(document.hidden)saiu=Date.now();
   else if(saiu&&ler().cred&&Date.now()-saiu>60000)location.reload();
  });
+ // ---- sons das travas e dos vidros (respeitam o botao de som) ----
+ function ruido(segundos,gerar){
+  if(!ctx||muted)return;
+  const taxa=ctx.sampleRate,buf=ctx.createBuffer(1,Math.ceil(taxa*segundos),taxa),a=buf.getChannelData(0);
+  for(let i=0;i<a.length;i++)a[i]=gerar(i/taxa,Math.random()*2-1);
+  const s=ctx.createBufferSource();s.buffer=buf;s.connect(ctx.destination);s.start();
+ }
+ // batida seca do atuador: travar e uma pancada grave, destravar sao duas mais agudas
+ const batida=(t,quando,hz)=>{const x=t-quando;return x<0?0:Math.exp(-x*55)*(.6*Math.sin(2*Math.PI*hz*x)+.3*Math.sin(2*Math.PI*hz*3.7*x))};
+ function somTrava(travar){
+  ruido(.3,(t,n)=>travar
+   ?.8*batida(t,0,115)+.45*batida(t,.055,190)+.25*n*Math.exp(-t*70)
+   :.55*batida(t,0,240)+.65*batida(t,.11,330)+.18*n*(Math.exp(-t*90)+(t>.11?Math.exp(-(t-.11)*90):0)));
+ }
+ const trocar=execute;
+ execute=(id,grupo)=>{
+  const antes=mask;
+  trocar(id,grupo);
+  if((id==='lock'||id==='trunk')&&mask!==antes){audio();somTrava(id==='lock'?locked:boot)}
+ };
+ // motor do vidro: toca enquanto algum vidro anda e bate no fim do curso
+ let motorVidro=null,andava=false;
+ function criarMotor(){
+  const saida=ctx.createGain(),filtro=ctx.createBiquadFilter(),grave=ctx.createOscillator(),
+   chiado=ctx.createBufferSource(),volumeChiado=ctx.createGain(),
+   buf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),a=buf.getChannelData(0);
+  for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+  chiado.buffer=buf;chiado.loop=true;volumeChiado.gain.value=.25;
+  grave.type='sawtooth';filtro.type='lowpass';filtro.frequency.value=750;saida.gain.value=0;
+  grave.connect(filtro);chiado.connect(volumeChiado);volumeChiado.connect(filtro);
+  filtro.connect(saida);saida.connect(ctx.destination);grave.start();chiado.start();
+  motorVidro={saida,grave};
+ }
+ setInterval(()=>{
+  const sentido=moving.find(v=>v)||0,anda=!!sentido&&!document.hidden;
+  if(!ctx)return;
+  if(anda&&!motorVidro)criarMotor();
+  if(!motorVidro)return;
+  motorVidro.saida.gain.setTargetAtTime(anda&&!muted?.13:0,ctx.currentTime,.03);
+  if(anda)motorVidro.grave.frequency.setTargetAtTime(sentido>0?82:104,ctx.currentTime,.05); // subindo forca mais
+  if(andava&&!anda)ruido(.12,(t,n)=>.5*batida(t,0,sentidoAnterior>0?140:100)+.1*n*Math.exp(-t*80));
+  andava=anda;if(anda)sentidoAnterior=sentido;
+ },40);
+ let sentidoAnterior=0;
+ window.somDoVidro=()=>motorVidro&&motorVidro.saida.gain.value;
  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');
 })();
 </script>

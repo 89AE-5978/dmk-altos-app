@@ -1,8 +1,8 @@
-// Rede primeiro; a copia serve so para abrir o aplicativo sem sinal.
+// Abre na hora pela copia guardada e atualiza por tras (a versao nova vale na proxima abertura).
 self.addEventListener('fetch',e=>{
- if(e.request.method!=='GET')return;
- e.respondWith(caches.open('altos-1').then(async c=>{
-  try{const r=await fetch(e.request);if(r.ok)c.put(e.request,r.clone());return r}
-  catch(x){return await c.match(e.request)||Promise.reject(x)}
- }));
+ if(e.request.method!=='GET'||!e.request.url.startsWith(self.location.origin))return;
+ const copia=caches.open('altos-2').then(async c=>[c,await c.match(e.request,{ignoreSearch:true})]);
+ const rede=copia.then(async([c])=>{const r=await fetch(e.request,{cache:'no-cache'});if(r.ok)await c.put(e.request,r.clone());return r});
+ e.respondWith(copia.then(([,g])=>g||rede));
+ e.waitUntil(rede.catch(()=>{}));
 });
