@@ -300,7 +300,9 @@ html body main.obd{grid-template-rows:9% 44px 1fr 9%}
 @media(max-aspect-ratio:1/1){html body main.obd{grid-template-rows:8% 36% 44px 1fr 11%}}
 #obdBox span{flex:1 0 auto;height:34px;border:1px solid #7d98ad55;border-radius:9px;padding:2px 7px;font-size:9px;line-height:13px;text-align:center;white-space:nowrap}
 #obdBox b{display:block;font-size:13px;line-height:15px}#obdBox .falha{border-color:#df8729;color:#c4700f}
-#displayCfg #restartLCD{margin-top:9px}#displayCfg #restartLCD[hidden]{display:none}</style><main><header><div id="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" role="img" aria-label="DMK Autos"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round"><path opacity=".4" d="M59 44A70 70 0 0 1 182 44M181 108A70 70 0 0 1 59 108"/><path class="trace" d="M10 91L17 58L55 52Q78 26 99 26H136Q149 26 177 51L211 57Q231 60 231 88H213M49 96H190"/><circle cx="35" cy="93" r="12"/><circle cx="204" cy="93" r="12"/></g><text x="119" y="87" font-family="Arial,sans-serif" font-weight="900" font-size="54" font-style="italic" text-anchor="middle" fill="currentColor">DMK</text><text x="124" y="122" font-size="20" letter-spacing="6" font-weight="bold" font-family="Arial" fill="currentColor" text-anchor="middle">AUTOS</text></svg></div><div id=carname><strong id=vehicle>Meu carro</strong><small id=reg>DMK ALTOS</small></div><div id=meter><strong id=giro>0</strong> RPM</div><button id=sound aria-label="Som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9H7L13 4V20L7 15H3ZM16 9Q20 12 16 15M19 6Q25 12 19 18"/></svg></button><button id=wifi aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7H7M13 7H22M2 17H12M18 17H22"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></button></header><section><div hidden role="status" id="notice"></div>
+#displayCfg #restartLCD{margin-top:9px}#displayCfg #restartLCD[hidden]{display:none}
+#setup{width:min(520px,96vw);max-height:94dvh;padding:18px;overflow:auto}#setup h2{margin:2px 0 8px;font-size:20px}#setup b{font:700 inherit;font-size:inherit;font-style:normal;color:inherit}#setup button{min-height:40px;border-radius:10px;border:1px solid #8884;background:transparent;color:inherit;font:inherit;padding:0 14px}#setup .suMain{width:100%;min-height:48px;background:#0e8a7a;color:#fff;border:0;font-weight:700;margin-top:8px}#setup [hidden]{display:none}.suTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.suSteps{padding-left:20px;line-height:1.6;font-size:13px;margin:6px 0}.suSteps li{opacity:.55}.suSteps li.now{opacity:1}.suCard{border:1px solid #8884;border-radius:14px;padding:10px;margin-top:10px}.suCard h3{margin:0 0 6px;font-size:15px}.suCard h3 small{font-weight:400;opacity:.7}.suRow{display:grid;grid-template-columns:34px minmax(0,1fr) 82px 30px;gap:8px;align-items:center;padding:4px 0;border-top:1px solid #8882;font-size:14px}.suRow b{font-size:12px;opacity:.7}.suRow input{width:22px;height:22px;margin:auto}#setup .suRow button{min-height:34px;padding:0;touch-action:none;user-select:none;-webkit-user-select:none}#setup .suRow button.on{background:#0e8a7a;color:#fff}#setup .suRow button:disabled{opacity:.35}#suAdv{width:100%;margin-top:12px;font-size:13px}#suMsg{font-size:13px;line-height:1.45;margin:8px 0}
+</style><main><header><div id="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" role="img" aria-label="DMK Autos"><g stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round"><path opacity=".4" d="M59 44A70 70 0 0 1 182 44M181 108A70 70 0 0 1 59 108"/><path class="trace" d="M10 91L17 58L55 52Q78 26 99 26H136Q149 26 177 51L211 57Q231 60 231 88H213M49 96H190"/><circle cx="35" cy="93" r="12"/><circle cx="204" cy="93" r="12"/></g><text x="119" y="87" font-family="Arial,sans-serif" font-weight="900" font-size="54" font-style="italic" text-anchor="middle" fill="currentColor">DMK</text><text x="124" y="122" font-size="20" letter-spacing="6" font-weight="bold" font-family="Arial" fill="currentColor" text-anchor="middle">AUTOS</text></svg></div><div id=carname><strong id=vehicle>Meu carro</strong><small id=reg>DMK ALTOS</small></div><div id=meter><strong id=giro>0</strong> RPM</div><button id=sound aria-label="Som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9H7L13 4V20L7 15H3ZM16 9Q20 12 16 15M19 6Q25 12 19 18"/></svg></button><button id=wifi aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7H7M13 7H22M2 17H12M18 17H22"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></button></header><section><div hidden role="status" id="notice"></div>
 <svg viewBox="-350 -70 700 580" aria-label="Carro visto de cima">
 <defs>
 <linearGradient id="metal"><stop stop-color="#435567"/><stop offset=".09" stop-color="#a8bac9"/><stop offset=".2" stop-color="#eaf1f6"/><stop offset=".55" stop-color="#bdcbd6"/><stop offset=".85" stop-color="#eff7fc"/><stop offset="1" stop-color="#53657a"/></linearGradient>
@@ -368,7 +370,7 @@ html body main.obd{grid-template-rows:9% 44px 1fr 9%}
 <p>Verde indica o sinal lógico enviado. Não há sensor de posição ou confirmação de carga. Use apenas LEDs com resistor de 1 kΩ.</p>
 <details id=how><summary>Como ligar a bancada</summary><p>Desligue o USB. Nos quatro 74HC595, ligue 16 e 10 a 3,3 V, 8 ao GND, capacitor de 100 nF entre 16 e 8. Ligue 9 ao 14 do CI seguinte. Use 10 kΩ de /OE para 3,3 V e de cada entrada de pulsos ao GND. Una o pino de habilitação ao GND para liberar as saídas. Não conecte a veículos.</p></details>
 <details id=hw><summary>Configuração manual</summary>
-<label>Saídas<select id=driver><option value=0>4 × 74HC595 · padrão</option><option value=1>1 PCF · luzes, buzina e freio</option><option value=2>1 PCF · quatro vidros</option><option value=3>1 PCF · travas e ignição</option><option value=4>1 PCF · limpador traseiro</option><option value=5>4 PCFs · todas as saídas</option><option value=6>Somente entradas PCF</option><option value=7>2 PCFs · vidros e travas</option></select></label>
+<label>Saídas<select id=driver><option value=0>4 × 74HC595 · padrão</option><option value=1>1 PCF · luzes, buzina e freio</option><option value=2>1 PCF · quatro vidros</option><option value=3>1 PCF · travas e ignição</option><option value=4>1 PCF · limpador traseiro</option><option value=5>4 PCFs · todas as saídas</option><option value=6>Somente entradas PCF</option><option value=7>2 PCFs · vidros e travas</option><option value=8>3 PCFs · luzes, vidros e travas</option></select></label>
 <div id=i2c><label id=baseLabel>Primeira saída<select id=base></select></label>
 <label>Entradas A · sinais e travas<select id=portA></select></label><label>Entradas B · fins de curso dos vidros<select id=portB></select></label>
 <p>Cada endereço usa uma placa diferente. PCF8574 de 0x20 a 0x27 ou PCF8574A de 0x38 a 0x3F. Verifique A0–A2.</p></div>
@@ -376,6 +378,13 @@ html body main.obd{grid-template-rows:9% 44px 1fr 9%}
 <button id=setHW>Salvar para a próxima partida da placa</button><p id=hwInfo role=status></p></details>
 <div id=returns></div>
 <input id=findPin type=search placeholder="Buscar seta, vidro, mala…"><div id=rows></div></dialog>
+<dialog id=setup><div class=suTop><div><div class=kicker>Montagem</div><h2>Configurar PCF</h2></div><button type=button id=suClose>Voltar</button></div>
+<ol class=suSteps><li id=su1>Retire o jumper D5 e toque em <b>Procurar</b></li><li id=su2>Confira os pinos e toque em <b>Salvar</b></li><li id=su3>Coloque o jumper D5 e <b>segure Testar</b> em cada pino</li></ol>
+<button type=button id=suFind class=suMain>Procurar placas PCF</button>
+<p id=suMsg role=status></p>
+<div id=suCards></div>
+<button type=button id=suSave class=suMain hidden>Salvar configuração</button>
+<button type=button id=suAdv>Avançado (LCD, entradas e mapa)</button></dialog>
 <dialog id=pulses><form id=pulseForm>
 <div class=kicker>Perfis de bancada · LEDs</div><h2>Sequência de pulsos</h2>
 <label>Perfil salvo<select id=slot></select></label>
@@ -724,11 +733,11 @@ function telemetry(d){
  keys.power.lastChild.textContent=mask&bits.power?'Desligar':'Ignição'
  keys.power.disabled=running&&!(mask&bits.power)
 }
-const nPCF=m=>m===5?4:m===7?2:1
+const nPCF=m=>m===5?4:m===8?3:m===7?2:1
 const armName=()=>chip==='32'?'GPIO27':'D5'
 let lcds=[0,0],lcdSeen=false,seenLCD=[],lcdPending=false
 const fmtLcd=v=>v&64?'20×4':'16×2'
-const lcdBusy=a=>a&&(portA===a||portB===a||(hwMode>0&&hwMode<6&&a>=baseAddr&&a<baseAddr+nPCF(hwMode)))
+const lcdBusy=a=>a&&(portA===a||portB===a||(hwMode>0&&hwMode!==6&&a>=baseAddr&&a<baseAddr+nPCF(hwMode)))
 function selection(){return [0,1].map(i=>+$('la'+i).value?(+$('la'+i).value|+$('ls'+i).value):0)}
 function reserved(a){return [...lcds,...selection()].some(v=>(v&63)===a)}
 for(let i=0;i<2;i++){
@@ -890,7 +899,7 @@ $('scanBtn').onclick=async()=>{
  report.textContent=found.length===1?'1 endereço respondeu':found.length+' endereços responderam'
  for(const [a,v] of found){
  const card=document.createElement('div')
- const label=reserved(a)?'Reservado para LCD':hwMode>0&&hwMode<6&&a>=baseAddr&&a<baseAddr+nPCF(hwMode)?'Saída · grupo '+(hwMode===5?a-baseAddr+1:hwMode===7?a-baseAddr+2:hwMode):a===portA?'Entrada A':a===portB?'Entrada B':'Sem função atribuída'
+ const label=reserved(a)?'Reservado para LCD':hwMode>0&&hwMode!==6&&a>=baseAddr&&a<baseAddr+nPCF(hwMode)?'Saída · grupo '+(hwMode===5||hwMode===8?a-baseAddr+1:hwMode===7?a-baseAddr+2:hwMode):a===portA?'Entrada A':a===portB?'Entrada B':'Sem função atribuída'
  card.innerHTML='<strong>'+hex(a)+'</strong>'+(a<40?'PCF8574':'PCF8574A')+' provável<small>'+label+' · A2 A1 A0 = '+(a&7).toString(2).padStart(3,'0').split('').join(' ')+'</small><div class=pinLevels>'+Array.from({length:8},(_,i)=>'<span>P'+i+'<b>'+((v>>i)&1)+'</b></span>').join('')+'</div><small>0 baixo · 1 alto · leitura deste instante</small>'
  $('scanCards').append(card)
  }
@@ -987,7 +996,7 @@ function mapBoard(){
  const fn=['Farol baixo','Farol alto','Posição','Milha','Seta esquerda','Seta direita','Buzina','Freio',...names.flatMap(n=>['Vidro '+n+' ↑','Vidro '+n+' ↓']),'Travar portas','Destravar portas','Travar mala','Destravar mala','Limpador lento','Limpador rápido','Ignição','Partida','Limpador traseiro']
  if(portA)group('Entrada A · '+hex(portA),['Seta esquerda','Seta direita','Limpador dianteiro','Limpador traseiro','Portas travadas','Portas destravadas','Mala travada','Mala destravada'].map((n,i)=>[n,'P'+i,32+i]))
  if(portB)group('Entrada B · '+hex(portB),names.flatMap(n=>[n+' fechado',n+' aberto']).map((n,i)=>[n,'P'+i,40+i]))
- if(hwMode>0&&hwMode<6)group('Saídas PCF · LED ativo em 0',fn.map((n,i)=>[n,hex(baseAddr+(hwMode===5?i>>3:hwMode===7?(i>>3)-1:0))+' · P'+(i%8),i]).filter(row=>hwMode===5||(hwMode===7?[1,2].includes(row[2]>>3):(row[2]>>3)===hwMode-1)))
+ if(hwMode>0&&hwMode!==6)group('Saídas PCF · LED ativo em 0',fn.map((n,i)=>[n,hex(baseAddr+(hwMode===5||hwMode===8?i>>3:hwMode===7?(i>>3)-1:0))+' · P'+(i%8),i]).filter(row=>hwMode===5||(hwMode===8&&row[2]<24)||(hwMode===7?[1,2].includes(row[2]>>3):hwMode!==8&&(row[2]>>3)===hwMode-1)))
  else if(!altBus&&hwMode<=0&&!lcds.some(Boolean))group('74HC595 · saídas para LEDs',fn.map((v,i)=>[v,'CI'+(1+(i>>3))+' · Q'+'ABCDEFGH'[i%8]+' · pino '+(i%8||15),i]))
  if(lcds.some(Boolean))group('Visores LCD',lcds.map((v,i)=>['LCD '+(i+1)+' · '+fmtLcd(v),hex(v&63),-1]).filter((_,i)=>lcds[i]))
  $('findPin').oninput=()=>{for(const [a] of lines)a.style.display=a.textContent.toLowerCase().includes($('findPin').value.toLowerCase())?'flex':'none'}
@@ -1282,6 +1291,91 @@ setInterval(poll,150)
 document.onvisibilitychange=()=>{if(document.hidden){reset();poll()}}
 window.onpagehide=()=>{reset();live=false}
 window.onpageshow=e=>{if(e.persisted)location.reload()}
+
+// ---- Configurar PCF: procura sozinho, mostra cada pino e testa um por vez ----
+const suNomes=['Farol baixo','Farol alto','Posição','Milha','Seta esquerda','Seta direita','Buzina','Luz de freio',
+ 'Motorista sobe','Motorista desce','Passageiro sobe','Passageiro desce','Tras. esquerdo sobe','Tras. esquerdo desce','Tras. direito sobe','Tras. direito desce',
+ 'Travar portas','Destravar portas','Travar mala','Destravar mala','Limpador lento','Limpador rápido','Ignição','Partida','Limpador traseiro']
+const suGrupos=['Luzes e buzina','Vidros','Travas, limpador e ignição','Limpador traseiro']
+let suPlano=null
+// enderecos achados (sem os de LCD) -> modo; so aceita montagens sem ambiguidade
+function suEscolher(ends){
+ const tem=(...a)=>a.length===ends.length&&a.every(x=>ends.includes(x))
+ for(const ini of [32,56]){
+  if(tem(ini,ini+1,ini+2,ini+3))return{m:5,a:ini}
+  if(tem(ini,ini+1,ini+2))return{m:8,a:ini}
+  if(tem(ini,ini+1))return{m:7,a:ini}
+ }
+ return ends.length===1?{m:1,a:ends[0],um:true}:null
+}
+function suBits(p,i){const g=p.m===7?i+1:p.m===5||p.m===8?i:p.m-1;return{g,bits:Array.from({length:8},(_,k)=>g*8+k).filter(n=>n<25)}}
+const suQtd=m=>m===5?4:m===8?3:m===7?2:1
+function suMarcas(){try{return new Set(JSON.parse(localStorage.getItem('dmk.testados')||'[]'))}catch{return new Set()}}
+function suMostrar(p,salvo){
+ const box=$('suCards'),marcas=suMarcas();box.replaceChildren()
+ for(let i=0;i<suQtd(p.m);i++){
+  const {g,bits:lista}=suBits(p,i),card=document.createElement('div');card.className='suCard'
+  card.innerHTML='<h3>PCF '+hex(p.a+i)+' · '+suGrupos[g]+' <small>'+(salvo?'salva':'ainda não salva')+'</small></h3>'
+  for(const n of lista){
+   const row=document.createElement('div');row.className='suRow'
+   const perigo=n===22||n===23
+   row.innerHTML='<b>P'+(n%8)+'</b><span>'+suNomes[n]+'</span><button type=button data-bit="'+n+'">'+(perigo?'—':'Testar')+'</button><input type=checkbox aria-label="Conferido" title="Marque depois de conferir">'
+   const ok=row.querySelector('input'),bt=row.querySelector('button')
+   ok.checked=marcas.has(n)
+   ok.onchange=()=>{const m=suMarcas();ok.checked?m.add(n):m.delete(n);localStorage.setItem('dmk.testados',JSON.stringify([...m]))}
+   if(perigo||!salvo)bt.disabled=true
+   else{
+    const liga=e=>{e.preventDefault();if(!physical){$('suMsg').textContent='Para testar, coloque o jumper D5–GND.';return}bt.setPointerCapture?.(e.pointerId);mask|=1<<n;bt.classList.add('on')}
+    const solta=()=>{mask&=~(1<<n);bt.classList.remove('on')}
+    bt.onpointerdown=liga;bt.onpointerup=bt.onpointercancel=bt.onlostpointercapture=solta
+    bt.oncontextmenu=e=>e.preventDefault()
+   }
+   card.append(row)
+  }
+  if(p.um){
+   const sel=document.createElement('select');suGrupos.forEach((t,k)=>sel.add(new Option(t,k+1)));sel.value=p.m
+   sel.onchange=()=>{suPlano={...p,m:+sel.value};suMostrar(suPlano,false);$('suSave').hidden=false}
+   card.prepend(sel)
+  }
+  box.append(card)
+ }
+}
+function suPasso(n){for(let i=1;i<4;i++)$('su'+i).classList.toggle('now',i===n)}
+function suAbrir(){
+ tick();$('suMsg').textContent='';$('suSave').hidden=true;$('suCards').replaceChildren();suPlano=null
+ if([1,2,3,4,5,7,8].includes(hwMode)){
+  suPlano={m:hwMode,a:baseAddr};suMostrar(suPlano,true);suPasso(3)
+  $('suMsg').textContent=physical?'Configuração salva. Segure Testar e marque o que conferiu.':'Configuração salva. Coloque o jumper D5–GND para testar.'
+ }else suPasso(1)
+ $('setup').showModal();$('setup').scrollTop=0
+}
+$('suFind').onclick=async()=>{
+ const b=$('suFind'),msg=$('suMsg');b.disabled=true;msg.textContent='Procurando…';$('suCards').replaceChildren();$('suSave').hidden=true;suPlano=null
+ try{
+  const r=await fetch('/ler-pcf',{method:'POST',headers:{'X-DMK':token},cache:'no-store'})
+  if(!r.ok){msg.textContent=r.status===409?'Retire o jumper D5–GND e toque em Procurar de novo.':r.status===503?'Fio SDA ou SCL em curto. Desligue e confira a ligação.':'Procurar e salvar funcionam só pelo Wi-Fi da placa (rede DMK Altos).';return}
+  const todos=(await r.json()).map(v=>v[0]),telas=todos.filter(a=>reserved(a)),ends=todos.filter(a=>!reserved(a)).sort((x,y)=>x-y)
+  const achou='Encontrei: '+(ends.length?ends.map(hex).join(', '):'nenhuma PCF')+(telas.length?' · LCD em '+telas.map(hex).join(', '):'')+'. '
+  suPlano=suEscolher(ends)
+  if(!suPlano){msg.textContent=achou+'Ajuste os endereços: 1ª placa 0x20, 2ª 0x21, 3ª 0x22 (chaves A0, A1 e A2).';return}
+  suMostrar(suPlano,false);$('suSave').hidden=false;suPasso(2)
+  msg.textContent=achou+({5:'4 placas: tudo.',8:'3 placas: luzes, vidros e travas.',7:'2 placas: só vidros e travas, sem farol.',1:'1 placa: escolha o que ela faz.'}[suPlano.um?1:suPlano.m])
+ }catch{msg.textContent='Sem comunicação com a placa.'}finally{b.disabled=false}
+}
+$('suSave').onclick=async()=>{
+ if(!suPlano)return
+ const b=$('suSave'),msg=$('suMsg');b.disabled=true
+ try{
+  const r=await fetch('/expansor',{method:'POST',headers:{'X-DMK':token},body:new URLSearchParams({m:suPlano.m,a:suPlano.a,b:0,c:0})})
+  if(!r.ok){msg.textContent=r.status===409?'Retire o jumper D5–GND antes de salvar.':'Não foi possível salvar. Toque em Procurar de novo.';return}
+  b.hidden=true;suMostrar(suPlano,true);suPasso(3)
+  msg.textContent='Salvo. A placa está reiniciando: espere 10 segundos, coloque o jumper D5–GND e teste.'
+ }catch{msg.textContent='Sem comunicação com a placa.'}finally{b.disabled=false}
+}
+$('suClose').onclick=()=>$('setup').close()
+$('setup').addEventListener('close',()=>{for(const bt of $('suCards').querySelectorAll('button.on')){mask&=~(1<<+bt.dataset.bit);bt.classList.remove('on')}})
+$('suAdv').onclick=()=>{$('setup').close();scanGuide();$('pins').showModal();$('pins').scrollTop=0}
+$('mapQuick').onclick=$('mapBtn').onclick=suAbrir
 </script>
 <script>
 // Roda DEPOIS do painel: tela de entrada, digital e o que nao vale pela internet.
@@ -1305,7 +1399,7 @@ window.onpageshow=e=>{if(e.persisted)location.reload()}
   </button>
   <div id="campos">
    <label>Senha<input id="senha" type="password" autocomplete="current-password" required></label>
-   <label class="marca" id="opDigital"><input id="usarDigital" type="checkbox"> Abrir com a digital neste celular</label>
+   <label class="marca" id="opDigital"><input id="usarDigital" type="checkbox" checked> Abrir com a digital (não pedir mais a senha)</label>
    <details><summary>Servidor</summary>
     <label>Endereço<input id="host" autocapitalize="none" value="n71fa022.aka.us-east-1.emqxsl.com" required></label>
     <label>Porta<input id="porta" inputmode="numeric" value="8084" required></label>
